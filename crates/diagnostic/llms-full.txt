@@ -1,0 +1,41 @@
+# diagnostic-auy — contexto completo
+
+Objetivo: envelope canônico de erro das libs AUY (`code`, `message`, `reproduce`, `hint`,
+`severity`, `retryable`) com validação na construção e ordem determinística por construção.
+
+Superfície pública: `Code`, `CodeReason`, `Message`, `Hint`, `Reproduce`, `Severity`,
+`Retryability`, `Diagnostic`, `DiagnosticInput`, `DiagnosticList`, `Error`, `TextReason` e, com a
+feature `diag-macro`, `diag_compile_error!`.
+
+Uso canônico:
+```rust
+use diagnostic_auy::{Code, Diagnostic, DiagnosticInput, Message, Reproduce, Retryability, Severity};
+let d = Diagnostic::from_input(DiagnosticInput {
+    code: Code::try_new("asset.missing")?,
+    message: Message::try_new("Chave ausente no manifesto.")?,
+    reproduce: Reproduce::try_new("cargo test -p diagnostic-auy")?,
+    hint: None,
+    severity: Severity::Error,
+    retryable: Retryability::No,
+});
+```
+
+Regras:
+- Nenhum `&str` arbitrário atravessa o envelope; cada parte tem construtor validado.
+- Mensagem, dica e reprodução: uma linha, não vazias, com limites publicados.
+- `DiagnosticList::push` insere em ordem canônica; a ordem de entrada é irrelevante.
+- `Error` expõe código, exit code, retryable, reproduce e hint; só timeout é retentável.
+- Redação de conteúdo sensível é responsabilidade do produtor, não deste crate.
+
+Fronteira: não faz I/O, não executa o comando de reprodução, não serializa para framework, não
+instala subscriber. É dado validado, não selo de conformidade.
+
+Instrumentação: `auy_trace!`/`auy_trace_result!` em construtores e validadores; alvos
+`auy-diagnostic` e `auy-diagnostic.internal`, nível `DEBUG`, `elapsed_ns` por chamada.
+
+Comandos: `cargo test -p diagnostic-auy`; `./tools/verify.sh`.
+
+Armadilhas: não ordenar na saída; não usar `HashMap`; não repetir valor sensível; não confundir
+severidade com retentativa.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

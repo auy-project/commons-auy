@@ -1,0 +1,48 @@
+[package]
+name = "telemetry-otel-auy"
+description = "Adaptador OTLP opcional do AUY: exporter via Collector, sampler e subscriber apenas no root."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+readme = "README.md"
+include = ["/src", "/README.md", "/LICENSE-APACHE", "/LICENSE-MIT", "/CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+# Habilita o exporter OTLP. Sem esta feature o crate só expõe configuração e `Guard::Disabled`.
+otlp = [
+    "dep:opentelemetry",
+    "dep:opentelemetry_sdk",
+    "dep:opentelemetry-otlp",
+    "dep:tracing-opentelemetry",
+    "dep:tracing-subscriber",
+]
+
+[dependencies]
+telemetry-auy = { workspace = true }
+tracing = { workspace = true }
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"], optional = true }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "testing"], optional = true }
+# `default-features = false` evita reqwest: o transporte é gRPC para o Collector.
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "grpc-tonic"], optional = true }
+tracing-opentelemetry = { version = "0.34", default-features = false, optional = true }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "env-filter", "fmt", "registry"], optional = true }
+
+# As macros de telemetry-auy expandem para ::tracing no crate consumidor; o machete não vê a expansão.
+[package.metadata.cargo-machete]
+ignored = ["tracing"]
+
+[dev-dependencies]
+trybuild = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,33 @@
+# Changelog — telemetry-auy
+
+Todas as mudanças notáveis deste crate. Termos do usuário, na ordem da política em
+`project-guidelines/docs/11-publicacao-semver.md`.
+
+## [0.1.0] - 2026-12-18
+
+### Adicionado
+
+- `auy_trace!` e `auy_trace_result!`: span `DEBUG` com `name = op`, pares `enter`/`exit`,
+  `elapsed_ns`, `outcome` e `variant`, nos targets `auy-<módulo>` e `auy-<módulo>.internal`.
+- Costura `Clock::now_ns() -> u64` com `StdClock` e `set_clock`, injetada no composition root.
+- `Field`, `PolicyFields`, `RedactionPolicy`, `Projected`, `Redacted`, `PseudonymKey`, `Pseudonym`,
+  `PseudonymError` e `Telemetry`: allowlist fail-closed, redação antes da projeção e correlação HMAC-SHA256.
+- Testes de alvo/fases/A-B, prova de custo zero com relógio que não pode ser lido, vetores HMAC e
+  prova de que valor sensível não aparece em `Debug`/`Display`.
+- Testes `bottlenecks` (relógio determinístico) e `real_timing` (relógio real): ranking de
+  `elapsed_ns` por operação identifica o gargalo usando somente a API deste crate.
+
+### Mudado
+
+- O harness de ranking usa apenas `telemetry-auy`; nenhuma dependência de desenvolvimento aponta
+  para crate ainda não publicado.
+
+### Depreciado
+
+### Removido
+
+### Corrigido
+
+### Segurança
+
+- Nenhum subscriber global em biblioteca; nenhum argumento é capturado por `Debug`.

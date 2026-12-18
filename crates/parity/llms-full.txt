@@ -1,0 +1,34 @@
+# parity-auy — contexto completo
+
+Objetivo: distinguir paridade medida de bytes, veredito de DOM do consumidor e comparação manual.
+
+Superfície pública: `ParityMode` (`Bytes`, `Dom`), `ParityOutcome` (`Equal`, `Different`,
+`Manual`), `ParityReport`, `first_difference`.
+
+Uso canônico:
+```rust
+use parity_auy::{first_difference, ParityReport};
+assert_eq!(first_difference(b"abc", b"abd"), Some(2));
+assert!(ParityReport::compare_bytes(b"a", b"a").is_equal());
+assert!(!ParityReport::manual().is_equal());
+```
+
+Regras:
+- Comparação de bytes é total; bytes iguais implicam `Equal`.
+- `Manual` nunca é `Equal`: ausência de medição não é verde.
+- `first_difference` devolve índice dentro do menor tamanho ou o prefixo comum.
+- Relatório guarda modo, resultado e tamanhos; nunca conteúdo.
+
+Harness dev-only: `tools/golden.sh` compara fixture com golden e valida o sidecar por digest;
+`tools/golden.sh --bless` regenera ambos. Golden e sidecar são derivados, nunca editados à mão.
+
+Fronteira: não faz parsing/normalização de DOM e não decidir equivalência semântica.
+
+Instrumentação: `compare_bytes` e `first_difference` emitem spans `DEBUG` em `auy-parity`.
+
+Comandos: `cargo test -p parity-auy`; `./tools/verify.sh`.
+
+Armadilhas: não promover manual a verde; não comparar posições de arquivos diferentes; não
+guardar o conteúdo comparado.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

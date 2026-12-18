@@ -1,0 +1,32 @@
+# audit-auy — contexto completo
+
+Objetivo: achado com regra nomeada e posição, reunido num relatório com ordem determinística.
+
+Superfície pública: `RuleId`, `Finding`, `Report`, `Severity`, `Error`.
+
+Uso canônico:
+```rust
+use audit_auy::{Finding, Report, RuleId, Severity};
+let rule = RuleId::try_new("no_empty")?;
+let mut report = Report::new();
+report.push(Finding::new(rule, 0, Severity::Error));
+let ordered = report.ordered(&[rule]);
+```
+
+Regras:
+- `RuleId`: `[a-z][a-z0-9_]*`, tamanho máximo 64 bytes.
+- `Report::ordered`: posição, depois ordem declarada pelo dono; ordenação estável.
+- Regra desconhecida fica depois das conhecidas na mesma posição; nunca some.
+- Duas execuções com os mesmos achados produzem a mesma ordem.
+
+Fronteira: não contém as regras, a análise, a fonte auditada nem a gravidade de domínio.
+
+Instrumentação: `push`, `ordered` e `rank` emitem spans `DEBUG` nos alvos `auy-audit` e
+`auy-audit.internal`.
+
+Comandos: `cargo test -p audit-auy`; `./tools/verify.sh`.
+
+Armadilhas: não usar `HashMap` para ordem; não descartar regra desconhecida; não comparar posições
+de arquivos diferentes.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

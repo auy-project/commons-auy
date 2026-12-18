@@ -1,0 +1,30 @@
+# cache-auy — contexto completo
+
+Objetivo: conjunto fechado de cacheabilidade com header derivado e elegibilidade a revalidação.
+
+Superfície pública: `CacheClass` (`Public`, `Private`, `NoStore`, `ALL`), `cache_control()`,
+`allows_revalidation()`.
+
+Uso canônico:
+```rust
+use cache_auy::CacheClass;
+assert_eq!(CacheClass::Public.cache_control(), "public, no-cache");
+assert!(!CacheClass::NoStore.allows_revalidation());
+```
+
+Regras:
+- `Public`/`Private` = `no-cache` (guardar exige revalidar); nunca `max-age` ou `immutable`.
+- `NoStore` = `no-store`; nunca revalida com `304`.
+- Toda variante tem header; variante nova sem braço no `match` não compila.
+- As duas derivações são funções instrumentadas, não `const fn`.
+
+Fronteira: não trata ETag, Vary, cookie, autorização nem escrita de header; o adaptador aplica.
+
+Instrumentação: spans `DEBUG` em `auy-cache` para `cache.class.cache_control` e
+`cache.class.allows_revalidation`.
+
+Comandos: `cargo test -p cache-auy`; `./tools/verify.sh`.
+
+Armadilhas: não aceitar header livre; não usar booleano de cacheável; não deduzir imutabilidade.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

@@ -1,0 +1,30 @@
+# spec-auy — contexto completo
+
+Objetivo: provar frescor de tabela gerada a partir de TOML normativo, sem conhecer o schema.
+
+Superfície pública: `GeneratedTable`, `GENERATED_MARKER`, `digest`, `Error`. `publish = false`.
+
+Uso canônico:
+```rust
+use spec_auy::{digest, GeneratedTable};
+let table = GeneratedTable::new("spec/x.toml", "tools/gen.py", digest(b"abc"));
+assert!(table.header().starts_with("// @generated"));
+```
+
+Regras:
+- Hash é SHA-256; `sha256_hex` é minúsculo.
+- Cabeçalho determinístico, sem timestamp, caminho absoluto ou host.
+- `verify` recusa hash divergente (`DigestMismatch`) e cabeçalho ausente (`HeaderMismatch`).
+- O schema, o parser TOML e o gerador pertencem ao crate dono.
+
+Fronteira: não gera tabela, não parseia TOML e não guarda golden; é o elo de frescor.
+
+Instrumentação: `header`, `sha256_hex`, `verify`, `digest` e `hex` em `auy-spec` e
+`auy-spec.internal`; `digest` é usado como gargalo no teste determinístico do telemetry.
+
+Comandos: `cargo test -p spec-auy`; `./tools/verify.sh`.
+
+Armadilhas: não colocar data no cabeçalho; não aceitar tabela sem marcador; não confundir frescor
+com correção.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

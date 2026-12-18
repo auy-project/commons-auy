@@ -1,0 +1,42 @@
+# semantic-auy — contexto completo
+
+Objetivo: nó semântico canônico do MAIA 06 §3 com projeções derivadas e exaustivas.
+
+Superfície pública: `SemanticNode`, `SemanticNodeInput`, `NodeId`, `Nature`, `Status`, `Lang`,
+`Alternative`, `AlternativeKind`, `Media`, `Field`, `ProjectionKind`, `Projection`, `Error`,
+`TextReason`.
+
+Uso canônico:
+```rust
+use semantic_auy::{Nature, ProjectionKind, SemanticNode, SemanticNodeInput};
+let node = SemanticNode::try_new(SemanticNodeInput {
+    id: "invoice.total".into(),
+    name: "Valor total".into(),
+    nature: Nature::Money,
+    value: "R$ 10,00".into(),
+    lang: "pt-BR".into(),
+    status: None,
+    alternative: Vec::new(),
+})?;
+let json = ProjectionKind::Json.project(&node);
+```
+
+Regras:
+- `id`: minúsculo, `[a-z0-9_.-]`, até 128 bytes; nome não vazio, uma linha, até 256 bytes.
+- `lang`: BCP 47 válida; `Nature::Media` exige alternativa.
+- `ProjectionKind` tem 8 variantes; toda variante tem projetor (falta não compila).
+- `Telemetry` devolve token fechado ou `None`, nunca nome/valor.
+- JSON determinístico e com escape; alternativas mantêm a ordem de declaração.
+
+Fronteira: não renderiza, não escapa markup, não decide acessibilidade de superfície e não redige
+conteúdo sensível.
+
+Instrumentação: construtores/validadores, `project` e `json` em `auy-semantic` e
+`auy-semantic.internal`; `json` é o projeto mais caro e aparece no ranking de `elapsed_ns`.
+
+Comandos: `cargo test -p semantic-auy`; `./tools/verify.sh`.
+
+Armadilhas: não criar `a11y.*`; não usar `HashMap` para alternativas; não derivar estado por cor;
+não colocar valor na telemetria.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

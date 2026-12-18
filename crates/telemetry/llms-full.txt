@@ -1,0 +1,35 @@
+# telemetry-auy — contexto completo
+
+Objetivo: instrumentação por função das libs AUY com span `DEBUG`, `elapsed_ns`, `outcome` e A/B,
+sem subscriber global em biblioteca.
+
+Implementado: `auy_trace!`, `auy_trace_result!`, `Clock`, `StdClock`, `set_clock`, `now_ns`, testes
+de alvos/fases/outcome/variant, custo zero, ranking determinístico e medição com relógio real.
+Também implementados: `Field`, `PolicyFields`, `RedactionPolicy`, `Projected`, `Redacted`,
+`PseudonymKey`, `Pseudonym` (HMAC-SHA256) e `Telemetry`. O export OTLP vive em `telemetry-otel-auy`.
+
+Uso canônico:
+```rust
+use telemetry_auy::{auy_trace, auy_trace_result};
+let n = auy_trace!(public, "demo", "demo.compute", { 1 + 1 });
+let r: Result<u8, ()> = auy_trace_result!(public, "demo", "demo.parse", { Ok(7) });
+```
+
+Regras:
+- `public` = `auy-<módulo>`; `internal` = `auy-<módulo>.internal`; nível `DEBUG`.
+- Um span por chamada, com `name = op` e par `phase=enter|exit`.
+- `outcome = ok|err` quando a função devolve `Result`; `variant` é token `&'static str`.
+- Nenhum argumento é capturado; `skip_all` é implícito.
+- `enabled!` é consultado antes de ler o relógio: sem subscriber, nada é lido ou alocado.
+- `set_clock` é uma costura global de uma vez, no composition root.
+
+Fronteira: biblioteca emite; binário instala subscriber, sampler, exporter e lê configuração. Collector
+faz roteamento/redaction final; backend direto não é contrato.
+
+Comandos: `cargo test -p telemetry-auy`; `cargo test -p telemetry-auy --test bottlenecks -- --nocapture`;
+`cargo test -p telemetry-auy --test real_timing -- --nocapture`; `./tools/verify.sh`.
+
+Armadilhas: não criar target por função; não logar PII; não usar `set_global_default` em teste; não
+assumir que os tipos de política já existem.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

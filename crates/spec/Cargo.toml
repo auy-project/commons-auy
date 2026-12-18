@@ -1,0 +1,32 @@
+[package]
+name = "spec-auy"
+description = "Contrato de tabela gerada: cabeçalho estável e hash do insumo, sem conhecer o schema do dono."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+include = ["/src", "/README.md", "/LICENSE-APACHE", "/LICENSE-MIT", "/CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+
+[dependencies]
+sha2 = { workspace = true }
+telemetry-auy = { workspace = true }
+tracing = { workspace = true }
+
+# As macros de telemetry-auy expandem para ::tracing no crate consumidor; o machete não vê a expansão.
+[package.metadata.cargo-machete]
+ignored = ["tracing"]
+
+[lints]
+workspace = true

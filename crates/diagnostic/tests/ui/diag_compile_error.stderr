@@ -1,0 +1,12 @@
+error: diagnostic: code=asset.missing | message=Chave de asset ausente no manifesto. | reproduce=cargo test -p diagnostic-auy | hint=Declare a chave no manifesto.
+  --> tests/ui/diag_compile_error.rs:7:1
+   |
+ 7 | / diag_compile_error!(
+ 8 | |     "asset.missing",
+ 9 | |     "Chave de asset ausente no manifesto.",
+10 | |     "cargo test -p diagnostic-auy",
+11 | |     "Declare a chave no manifesto."
+12 | | );
+   | |_^
+   |
+   = note: this error originates in the macro `diag_compile_error` (in Nightly builds, run with -Z macro-backtrace for more info)

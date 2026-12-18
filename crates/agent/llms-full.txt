@@ -1,0 +1,31 @@
+# agent-auy — contexto completo
+
+Objetivo: conjuntos fechados da interface de agente com ids opacos validados.
+
+Superfície pública: `AgentFragment`, `AgentSpeaker`, `AgentStreamEvent`, `AgentToolState`,
+`ConfirmationDecision`, `ConfirmationOutcome`, `ConfirmationId`, `ToolId`, `Error`, `IdReason`.
+
+Uso canônico:
+```rust
+use agent_auy::{AgentStreamEvent, ToolId};
+let fragment = AgentStreamEvent::Tool.fragment(); // => AgentFragment::ToolCard
+```
+
+Regras:
+- Todo evento de stream mapeia para um fragmento existente; novo evento sem braço não compila.
+- Tokens dos conjuntos são estáveis e únicos (`ALL`).
+- `ToolId`: `[A-Za-z0-9_-]`, até 64 bytes. `ConfirmationId`: `[A-Za-z0-9._:-]`, até 64 bytes.
+- Confirmação é decisão nomeada, não autorização; nunca use `bool` para ela.
+
+Fronteira: não renderiza, não registra tools, não autoriza, não aplica efeito e não implementa
+região viva/acessibilidade (isso é do html).
+
+Instrumentação: construtores e validadores emitem spans `DEBUG` nos alvos `auy-agent` e
+`auy-agent.internal`.
+
+Comandos: `cargo test -p agent-auy`; `./tools/verify.sh`.
+
+Armadilhas: não confundir os alfabetos dos ids; não derivar permissão de decisão; não criar enum
+paralelo.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

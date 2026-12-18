@@ -1,0 +1,25 @@
+# commons-auy
+
+Bibliotecas Rust reutilizáveis entre as libs AUY. Cada crate responde a uma pergunta estreita e tem
+contrato próprio em `MODULE.md`. Gate único: `./tools/verify.sh`.
+
+- [Resumo executivo e contexto completo](llms-full.txt)
+- [Guia de uso no conjunto](docs/usage/README.md)
+- [Contrato do workspace](MODULE.md)
+- [Decisão multi-módulo e histórico](docs/design/03-transversais-entre-crates.md)
+
+## Crates
+
+- [diagnostic-auy](crates/diagnostic/llms-full.txt) — envelope de erro, ordem determinística.
+- [operation-auy](crates/operation/llms-full.txt) — identidade `module.operation`.
+- [semantic-auy](crates/semantic/llms-full.txt) — nó semântico e projeções exaustivas.
+- [audit-auy](crates/audit/llms-full.txt) — achados ordenados por posição e regra.
+- [parity-auy](crates/parity/llms-full.txt) — bytes, DOM do consumidor e `Manual`.
+- [spec-auy](crates/spec/llms-full.txt) — frescor de tabela gerada (ferramenta, `publish = false`).
+- [cache-auy](crates/cache/llms-full.txt) — classe de cache e `Cache-Control`.
+- [telemetry-otel-auy](crates/telemetry-otel/llms-full.txt) — export OTLP opcional via Collector.
+- [trust-auy](crates/trust/llms-full.txt) — dono/versão/gatilho de allowlist.
+- [agent-auy](crates/agent/llms-full.txt) — vocabulário fechado de agente e ids opacos.
+- [telemetry-auy](crates/telemetry/llms-full.txt) — instrumentação por função e `elapsed_ns`.
+
+Cada crate também tem `USAGE.md` (guia humano) e `README.md` enxuto.

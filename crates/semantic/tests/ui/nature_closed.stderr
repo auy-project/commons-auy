@@ -1,0 +1,5 @@
+error[E0599]: no variant, associated function, or constant named `Amount` found for enum `Nature` in the current scope
+ --> tests/ui/nature_closed.rs:6:27
+  |
+6 |     let _nature = Nature::Amount;
+  |                           ^^^^^^ variant, associated function, or constant not found in `Nature`

@@ -1,0 +1,32 @@
+# operation-auy — contexto completo
+
+Objetivo: validar uma única vez o nome `module.operation` usado por span, log, tool e evento.
+
+Superfície pública: `OperationId`, `ModuleName`, `Error`, `IdReason`.
+
+Uso canônico:
+```rust
+use operation_auy::OperationId;
+let id = OperationId::try_new("router.asset.missing")?;
+assert_eq!(id.module().as_str(), "router");
+assert_eq!(id.operation(), "asset.missing");
+```
+
+Regras:
+- Ao menos dois segmentos válidos; limite de 128 bytes.
+- Segmento começa com letra minúscula e continua em `[a-z0-9_]`.
+- `as_str`, `module()` e `operation()` derivam do mesmo texto validado.
+- Nomes inválidos devolvem `Error` com código, exit code, reproduce e hint.
+
+Fronteira: não registra operação, não autoriza, não roteia e não garante unicidade global; isso é
+do registry do crate dono.
+
+Instrumentação: `OperationId::try_new`, `ModuleName::try_new`, validadores e `split` emitem spans
+`DEBUG` nos alvos `auy-operation` e `auy-operation.internal`.
+
+Comandos: `cargo test -p operation-auy`; `./tools/verify.sh`.
+
+Armadilhas: não passar `&str` direto a `span!`/toolname; não concatenar sem validar; não comparar
+por prefixo; não confundir módulo com o primeiro segmento da operação.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

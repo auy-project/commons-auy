@@ -1,0 +1,31 @@
+# trust-auy — contexto completo
+
+Objetivo: declarar uma política de allowlist com dono, versão e gatilho de reavaliação como dado
+validado, não como autoridade.
+
+Superfície pública: `Owner`, `PolicyRecord`, `Error`, `TextReason`.
+
+Uso canônico:
+```rust
+use trust_auy::PolicyRecord;
+let policy = PolicyRecord::try_new("auy-log", "v1", "allowlist.update")?;
+assert_eq!(policy.owner().as_str(), "auy-log");
+```
+
+Regras:
+- Dono obrigatório, curto, de uma linha, não vazio.
+- Versão e gatilho também são texto curto de uma linha; limite 128 bytes.
+- Política incompleta não é construída; ausência nunca vira permissão.
+- `Error` segue o envelope AUY.
+
+Fronteira: não contém a allowlist, não compara conteúdo, não autoriza; isso é do módulo consumidor.
+
+Instrumentação: `Owner::try_new`, `PolicyRecord::try_new` e `validate` emitem spans `DEBUG` nos
+alvos `auy-trust` e `auy-trust.internal`.
+
+Comandos: `cargo test -p trust-auy`; `./tools/verify.sh`.
+
+Armadilhas: não tratar registro como selo de segurança; não usar valor sensível no dono/gatilho;
+não aceitar política vazia por conveniência.
+
+Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.
