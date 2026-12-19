@@ -1,4 +1,4 @@
-# CI do workspace commons-auy. Comando canônico: ./tools/verify.sh (docs/02).
+# CI do crate commons-auy. Comando canônico: ./tools/verify.sh (docs/02).
 # Exceções CI-only declaradas: Verus (opt-in), SonarQube e publish por tag.
 # Actions abaixo usam tags por legibilidade; pinar por commit SHA no repositório real.
 name: CI
@@ -6,6 +6,7 @@ name: CI
 on:
   push:
     branches: ["**"]
+    tags: ["v*"]
   pull_request:
 
 env:
