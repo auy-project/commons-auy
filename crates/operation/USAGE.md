@@ -1,4 +1,4 @@
-# operation-auy — guia de uso
+# commons_auy::operation — guia de uso
 
 Nome canônico `module.operation` para span, log estruturado, tool de agente e evento. Use quando um
 identificador precisa ter uma única grafia em todas as superfícies.
@@ -16,13 +16,13 @@ registry de cada crate.
 
 ```toml
 [dependencies]
-operation-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use operation_auy::{ModuleName, OperationId};
+use commons_auy::operation::{ModuleName, OperationId};
 
 let id = OperationId::try_new("router.asset.missing")?;
 assert_eq!(id.module().as_str(), "router");
@@ -39,9 +39,9 @@ segmento; a operação é o restante.
 
 ## Integração
 
-- `diagnostic-auy` usa o id nos códigos estáveis do envelope de erro.
-- `telemetry-auy` usa `module.operation` como nome de span; `OperationId` é a forma canônica.
-- `agent-auy::ToolId` é derivado do id pelo adaptador, nunca por concatenação livre.
+- `commons_auy::diagnostic` usa o id nos códigos estáveis do envelope de erro.
+- `commons_auy::telemetry` usa `module.operation` como nome de span; `OperationId` é a forma canônica.
+- `commons_auy::agent::ToolId` é derivado do id pelo adaptador, nunca por concatenação livre.
 
 ## Invariantes verificadas
 
@@ -57,8 +57,8 @@ segmento; a operação é o restante.
 ## Verificação
 
 ```sh
-cargo test -p operation-auy
-cargo clippy -p operation-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

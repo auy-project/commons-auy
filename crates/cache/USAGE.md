@@ -1,4 +1,4 @@
-# cache-auy — guia de uso
+# commons_auy::cache — guia de uso
 
 Classe de cacheabilidade com derivação única de `Cache-Control` e elegibilidade a revalidação. Use
 quando router/template precisam decidir **qual header** uma classe produz, sem aceitar string do
@@ -17,13 +17,13 @@ adaptador.
 
 ```toml
 [dependencies]
-cache-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use cache_auy::CacheClass;
+use commons_auy::cache::CacheClass;
 
 assert_eq!(CacheClass::Public.cache_control(), "public, no-cache");
 assert_eq!(CacheClass::Private.cache_control(), "private, no-cache");
@@ -40,8 +40,8 @@ padrão. `NoStore` é o padrão seguro e nunca revalida.
 
 ## Integração
 
-- `operation-auy` nomeia a operação que aplica a classe.
-- `telemetry-auy` instrumenta as duas derivações com spans `DEBUG` em `auy-cache`.
+- `commons_auy::operation` nomeia a operação que aplica a classe.
+- `commons_auy::telemetry` instrumenta as duas derivações com spans `DEBUG` em `auy-cache`.
 - O adaptador (router/template) é quem escreve o header na resposta.
 
 ## Invariantes verificadas
@@ -57,8 +57,8 @@ padrão. `NoStore` é o padrão seguro e nunca revalida.
 ## Verificação
 
 ```sh
-cargo test -p cache-auy
-cargo clippy -p cache-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

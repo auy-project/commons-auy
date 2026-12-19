@@ -1,4 +1,4 @@
-# diagnostic-auy — guia de uso
+# commons_auy::diagnostic — guia de uso
 
 Envelope único de erro das libs AUY. Use quando uma operação precisa devolver uma falha estável para
 máquina (`code`) e segura para pessoa (`message`, `reproduce`, `hint`), com ordem determinística
@@ -18,7 +18,7 @@ crate valida forma; a redação do conteúdo é do produtor.
 
 ```toml
 [dependencies]
-diagnostic-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 Com `features = ["diag-macro"]`, `diag_compile_error!(code, message, reproduce, hint)` renderiza o
@@ -30,15 +30,15 @@ compilação terminar.
 Construa cada parte pelo construtor validado e monte o envelope uma vez:
 
 ```rust
-use diagnostic_auy::{
+use commons_auy::diagnostic::{
     Code, Diagnostic, DiagnosticInput, Hint, Message, Reproduce, Retryability, Severity,
 };
 
-fn build() -> Result<Diagnostic, diagnostic_auy::Error> {
+fn build() -> Result<Diagnostic, commons_auy::diagnostic::Error> {
     let envelope = Diagnostic::from_input(DiagnosticInput {
         code: Code::try_new("asset.missing")?,
         message: Message::try_new("Chave de asset ausente no manifesto.")?,
-        reproduce: Reproduce::try_new("cargo test -p diagnostic-auy")?,
+        reproduce: Reproduce::try_new("cargo test -p commons-auy")?,
         hint: Some(Hint::try_new("Declare a chave no manifesto do crate.")?),
         severity: Severity::Error,
         retryable: Retryability::No,
@@ -60,8 +60,8 @@ retentável; validação que falha de novo não deve virar retry.
 
 ## Integração
 
-- `operation-auy::OperationId` fornece o nome `module.operation` que aparece no `code`.
-- `telemetry-auy` instrumenta `Code::try_new`, os validadores internos e `DiagnosticList::push`
+- `commons_auy::operation::OperationId` fornece o nome `module.operation` que aparece no `code`.
+- `commons_auy::telemetry` instrumenta `Code::try_new`, os validadores internos e `DiagnosticList::push`
   com spans `DEBUG` em `auy-diagnostic` e `auy-diagnostic.internal`.
 - O subscriber é instalado somente no binário; bibliotecas apenas emitem.
 
@@ -80,8 +80,8 @@ retentável; validação que falha de novo não deve virar retry.
 ## Verificação
 
 ```sh
-cargo test -p diagnostic-auy
-cargo clippy -p diagnostic-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

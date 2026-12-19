@@ -9,15 +9,15 @@ adoption: critical
 summary: Conjuntos fechados da interface de agente (fragmento, evento de stream, estado de ferramenta, decisão e desfecho de confirmação) com ids opacos validados.
 roles:
   contract:
-    - src/lib.rs
-    - src/vocabulary.rs
-    - src/confirmation_id.rs
-    - src/tool_id.rs
-    - src/error.rs
+    - src/agent/mod.rs
+    - src/agent/vocabulary.rs
+    - src/agent/confirmation_id.rs
+    - src/agent/tool_id.rs
+    - src/agent/error.rs
   proof:
-    - src/vocabulary.test.rs
-    - src/confirmation_id.test.rs
-    - src/tool_id.test.rs
+    - src/agent/vocabulary.test.rs
+    - src/agent/confirmation_id.test.rs
+    - src/agent/tool_id.test.rs
 public:
   contracts:
     - AgentFragment
@@ -35,9 +35,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p agent-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/vocabulary.rs, src/confirmation_id.rs]
+read_first: [MODULE.md, src/agent/mod.rs, src/agent/vocabulary.rs, src/agent/confirmation_id.rs]
 invariants:
   - id: agent.event_names_fragment
     rule: "Todo evento de stream mapeia para um fragmento existente."
@@ -67,6 +67,8 @@ invariants:
 ---
 
 # Vocabulário de agente
+
+> Este diretório é documentação de contrato do namespace `commons_auy::agent` no crate publicado `commons-auy`; não é um crate publicável.
 
 O que html (atributos WebMCP e região viva), template (fragmentos e confirmação) e router
 (projeção da superfície de IA) precisam dizer com as mesmas palavras: o conjunto fechado de

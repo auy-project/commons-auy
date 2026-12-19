@@ -9,11 +9,11 @@ adoption: critical
 summary: Distingue paridade medida de bytes, veredito de DOM do consumidor e comparação que exige pessoa, com o primeiro byte divergente localizável.
 roles:
   contract:
-    - src/lib.rs
-    - src/report.rs
+    - src/parity/mod.rs
+    - src/parity/report.rs
   proof:
-    - src/report.test.rs
-    - tests/golden.rs
+    - src/parity/report.test.rs
+    - tests/parity_golden.rs
 public:
   contracts:
     - ParityMode
@@ -25,9 +25,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p parity-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/report.rs, src/report.test.rs]
+read_first: [MODULE.md, src/parity/mod.rs, src/parity/report.rs, src/parity/report.test.rs]
 invariants:
   - id: parity.bytes_total
     rule: "A comparação de bytes é total: igualdade de bytes implica Equal."
@@ -52,6 +52,8 @@ invariants:
 ---
 
 # Relatório de paridade
+
+> Este diretório é documentação de contrato do namespace `commons_auy::parity` no crate publicado `commons-auy`; não é um crate publicável.
 
 O vocabulário mínimo para migração verificável: o que foi comparado, como, com qual resultado e o
 que ainda depende de uma pessoa.

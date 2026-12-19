@@ -36,9 +36,9 @@ jobs:
         with:
           toolchain: "1.100"
       - uses: Swatinem/rust-cache@v2
-      - run: cargo package --list --workspace
-      - run: cargo package --workspace --locked
-      - run: cargo publish --dry-run -p diagnostic-auy --locked
+      - run: cargo package --list -p commons-auy
+      - run: cargo package -p commons-auy --locked
+      - run: cargo publish --dry-run -p commons-auy --locked
 
   msrv:
     name: msrv 1.92
@@ -110,29 +110,7 @@ jobs:
         with:
           toolchain: "1.100"
       - run: cargo test --workspace --all-features --locked
-      - run: cargo package --list --workspace
-      # spec-auy é ferramenta interna (publish = false) e não entra nesta lista.
-      - run: cargo publish -p agent-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p audit-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p cache-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p diagnostic-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p operation-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p parity-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p semantic-auy --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-      - run: cargo publish -p trust-auy --locked
+      - run: cargo package --list -p commons-auy
+      - run: cargo publish -p commons-auy --locked
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

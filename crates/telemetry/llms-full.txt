@@ -1,4 +1,6 @@
-# telemetry-auy — contexto completo
+# commons_auy::telemetry — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: instrumentação por função das libs AUY com span `DEBUG`, `elapsed_ns`, `outcome` e A/B,
 sem subscriber global em biblioteca.
@@ -6,11 +8,11 @@ sem subscriber global em biblioteca.
 Implementado: `auy_trace!`, `auy_trace_result!`, `Clock`, `StdClock`, `set_clock`, `now_ns`, testes
 de alvos/fases/outcome/variant, custo zero, ranking determinístico e medição com relógio real.
 Também implementados: `Field`, `PolicyFields`, `RedactionPolicy`, `Projected`, `Redacted`,
-`PseudonymKey`, `Pseudonym` (HMAC-SHA256) e `Telemetry`. O export OTLP vive em `telemetry-otel-auy`.
+`PseudonymKey`, `Pseudonym` (HMAC-SHA256) e `Telemetry`. O export OTLP vive em `commons_auy::telemetry_otel`.
 
 Uso canônico:
 ```rust
-use telemetry_auy::{auy_trace, auy_trace_result};
+use commons_auy::telemetry::{auy_trace, auy_trace_result};
 let n = auy_trace!(public, "demo", "demo.compute", { 1 + 1 });
 let r: Result<u8, ()> = auy_trace_result!(public, "demo", "demo.parse", { Ok(7) });
 ```
@@ -26,10 +28,10 @@ Regras:
 Fronteira: biblioteca emite; binário instala subscriber, sampler, exporter e lê configuração. Collector
 faz roteamento/redaction final; backend direto não é contrato.
 
-Comandos: `cargo test -p telemetry-auy`; `cargo test -p telemetry-auy --test bottlenecks -- --nocapture`;
-`cargo test -p telemetry-auy --test real_timing -- --nocapture`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `cargo test -p commons-auy --test telemetry_bottlenecks -- --nocapture`;
+`cargo test -p commons-auy --test telemetry_real_timing -- --nocapture`; `./tools/verify.sh`.
 
 Armadilhas: não criar target por função; não logar PII; não usar `set_global_default` em teste; não
-assumir que os tipos de política já existem.
+assumir que allowlist ausente é permissão; a redação é fail-closed.
 
 Veja: `MODULE.md`, `USAGE.md`, `../../docs/usage/`.

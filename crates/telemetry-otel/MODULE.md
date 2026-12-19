@@ -14,10 +14,10 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p telemetry-otel-auy --all-features
-  verify: ../../tools/verify.sh
+  test: cargo test -p commons-auy
+  verify: ./tools/verify.sh
   context: cat crates/telemetry-otel/MODULE.md
-read_first: [MODULE.md, src/lib.rs, src/config.rs, src/exporter.rs, tests/boundary.rs]
+read_first: [MODULE.md, src/telemetry_otel/mod.rs, src/telemetry_otel/config.rs, src/telemetry_otel/exporter.rs, tests/telemetry_otel_boundary.rs]
 invariants:
   - id: otlp.collector_only
     rule: "O exporter fala somente com Collector; não há exporter de backend específico."
@@ -58,18 +58,20 @@ invariants:
 
 # Adaptador OTLP opcional
 
-Este crate é a única superfície do workspace autorizada a depender de `opentelemetry`, `opentelemetry-otlp`, `tracing-opentelemetry` e `tracing-subscriber`. Ainda assim, importá-lo não instala nada: `init` é uma chamada explícita do composition root.
+> Este diretório é documentação de contrato do namespace `commons_auy::telemetry_otel` no crate publicado `commons-auy`; não é um crate publicável.
+
+O namespace `commons_auy::telemetry_otel` é a única parte do crate autorizada a depender de `opentelemetry`, `opentelemetry-otlp`, `tracing-opentelemetry` e `tracing-subscriber`. Ainda assim, importá-lo não instala nada: `init` é uma chamada explícita do composition root.
 
 ## Como usar
 
 ```rust
-use telemetry_otel_auy::Config;
+use commons_auy::telemetry_otel::Config;
 
 let config = Config::from_env()?;
-let guard = telemetry_otel_auy::init(config)?;
+let guard = commons_auy::telemetry_otel::init(config)?;
 // ... ciclo de vida do processo ...
 guard.shutdown()?;
-# Ok::<(), telemetry_otel_auy::Error>(())
+# Ok::<(), commons_auy::telemetry_otel::Error>(())
 ```
 
 A feature `otlp` é opt-in. Sem ela, `Config`, `Endpoint`, `Sampler`, `Guard` e `Error` continuam disponíveis e `init` não existe: o consumidor não paga exporter, subscriber nem runtime.
@@ -92,4 +94,4 @@ A feature `otlp` é opt-in. Sem ela, `Config`, `Endpoint`, `Sampler`, `Guard` e 
 - Não expor header de autenticação em `Debug`, dica ou erro.
 - Não aceitar `http://` para host remoto.
 - Não substituir o Collector por backend direto.
-- Não duplicar nome de span: a operação vem de `operation-auy` e a telemetria de `telemetry-auy`.
+- Não duplicar nome de span: a operação vem de `commons_auy::operation` e a telemetria de `commons_auy::telemetry`.

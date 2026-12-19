@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Gate único do workspace commons. stdout é dado; stderr é log.
+# Gate único do crate commons-auy. stdout é dado; stderr é log.
+# intenção declarada: --allow-dirty prova o artefato; CI roda em árvore limpa
 # Uso: ./tools/verify.sh [--json] [--strict]
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -21,11 +22,9 @@ not_measured=(
     'proof.no_cheating (opcional;depende de Verus)'
     'proof.fmt (opcional;verusfmt)'
     'obs.instrument.coverage.per_function (acessores e const fn ficam fora da regra de decisão)'
-    'pkg.check (telemetry-auy ainda não publicado; empacotar na ordem telemetry → consumidores)'
     'feature.matrix (cargo-hack ausente)'
     'api.snapshot (cargo-public-api ausente)'
     'api.semver (cargo-semver-checks ausente;sem baseline)'
-    'pkg.dry_run (rede;job de CI)'
     'mutants.contract (cargo-mutants ausente)'
     'fuzz.continuous (fora do verify)'
     'quality.sonar.token (SONAR_TOKEN ausente)'
@@ -59,16 +58,18 @@ run lint.clippy cargo clippy --workspace --all-targets --all-features --locked -
 run lint.clippy.min cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings
 run test.unit cargo test --workspace --all-features --locked
 run test.no_default cargo test --workspace --no-default-features --locked
-run obs.instrument cargo test -p telemetry-auy --all-targets --locked
+run obs.instrument cargo test -p commons-auy --lib --locked
 run obs.instrument.coverage tools/check_instrumentation.sh
-run obs.otlp cargo test -p telemetry-otel-auy --all-features --locked
+run obs.otlp cargo test -p commons-auy --all-features --locked --test telemetry_otel_boundary
 run parity.golden tools/golden.sh
 run deps.policy cargo deny check
 run deps.unused cargo machete
 run doc.build env RUSTDOCFLAGS=-D\ warnings cargo doc --workspace --no-deps --all-features --locked
 run doc.typos typos
 run manifest.identity tools/check_manifest.sh
-run size.file_length tools/check_file_length.sh crates
+run size.file_length tools/check_file_length.sh src
+run pkg.check cargo package -p commons-auy --allow-dirty --locked
+run pkg.dry_run cargo publish --dry-run -p commons-auy --allow-dirty --locked
 
 success=true
 if [ "${#failed[@]}" -gt 0 ]; then

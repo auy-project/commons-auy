@@ -1,9 +1,29 @@
-# Raiz do workspace AUY commons: vários módulos, um workspace.
-# Lints vêm do bloco [workspace.lints] abaixo (canônico em project-guidelines/templates/lints.toml);
-# limiares e listas ficam em clippy.toml.
+# Único produto publicável do workspace: a superfície `commons-auy`.
+# Os antigos crates internos agora são módulos privados em src/; não dependem do registry.
+
+[package]
+name = "commons-auy"
+description = "Contratos transversais AUY: erro, operação, semântica, telemetria e auditoria em uma única superfície."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+include = ["/src", "/README.md", "/LICENSE-*", "/CHANGELOG.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[package.metadata.cargo-machete]
+# As macros de telemetria (exportadas por `commons_auy`) expandem para `::tracing` no consumidor.
+ignored = ["tracing"]
 
 [workspace]
-members = ["crates/diagnostic", "crates/operation", "crates/cache", "crates/trust", "crates/parity", "crates/audit", "crates/agent", "crates/semantic", "crates/spec", "crates/telemetry", "crates/telemetry-otel"]
 resolver = "3"
 
 [workspace.package]
@@ -12,10 +32,10 @@ edition = "2024"
 # MSRV é contrato do consumidor; o pin de desenvolvimento é rust-toolchain.toml.
 rust-version = "1.92"
 license = "MIT OR Apache-2.0"
-# Provisório até o remoto ser publicado; a identidade crates.io exige o campo.
 repository = "https://github.com/auy-project/commons-auy"
 keywords = ["web", "auy"]
 categories = ["web-programming"]
+readme = "README.md"
 # Todo crate do produto é público (docs/11); `false` só fora do grafo publicado.
 publish = ["crates-io"]
 
@@ -23,8 +43,38 @@ publish = ["crates-io"]
 proptest = "1"
 sha2 = "0.10"
 trybuild = "1"
-telemetry-auy = { path = "crates/telemetry", version = "0.1.0" }
 tracing = { version = "0.1", features = ["std"] }
+
+[features]
+default = []
+# Renderiza envelope canônico em compile_error! para garantias de compilação.
+diag-macro = []
+# Habilita o exporter OTLP; sem esta feature o módulo só expõe configuração e Guard::Disabled.
+otlp = [
+    "dep:opentelemetry",
+    "dep:opentelemetry_sdk",
+    "dep:opentelemetry-otlp",
+    "dep:tracing-opentelemetry",
+    "dep:tracing-subscriber",
+]
+
+[dependencies]
+tracing = { workspace = true }
+hmac = { version = "0.12", default-features = false }
+sha2 = { workspace = true, default-features = false }
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"], optional = true }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "testing"], optional = true }
+# `default-features = false` evita reqwest: o transporte é gRPC para o Collector.
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "grpc-tonic"], optional = true }
+tracing-opentelemetry = { version = "0.34", default-features = false, optional = true }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "env-filter", "fmt", "registry"], optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+trybuild = { workspace = true }
+
+[lints]
+workspace = true
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

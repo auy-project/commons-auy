@@ -9,13 +9,13 @@ adoption: critical
 summary: Achados com regra nomeada e posição no fonte, reunidos num relatório cuja ordem é determinística e declarada pelo dono das regras.
 roles:
   contract:
-    - src/lib.rs
-    - src/rule.rs
-    - src/report.rs
-    - src/error.rs
+    - src/audit/mod.rs
+    - src/audit/rule.rs
+    - src/audit/report.rs
+    - src/audit/error.rs
   proof:
-    - src/rule.test.rs
-    - src/report.test.rs
+    - src/audit/rule.test.rs
+    - src/audit/report.test.rs
 public:
   contracts:
     - Error
@@ -28,9 +28,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p audit-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/report.rs, src/rule.rs, src/report.test.rs]
+read_first: [MODULE.md, src/audit/mod.rs, src/audit/report.rs, src/audit/rule.rs, src/audit/report.test.rs]
 invariants:
   - id: audit.rule_closed
     rule: "Regra é nome validado; nome fora do alfabeto não entra no relatório."
@@ -55,6 +55,8 @@ invariants:
 ---
 
 # Relatório de auditoria
+
+> Este diretório é documentação de contrato do namespace `commons_auy::audit` no crate publicado `commons-auy`; não é um crate publicável.
 
 O formato de achado que html, css e template reimplementam: uma regra com nome, uma posição e uma
 gravidade, ordenados por posição e depois pela ordem declarada das regras.

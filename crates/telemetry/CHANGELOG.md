@@ -1,7 +1,7 @@
-# Changelog — telemetry-auy
+# Changelog — commons_auy::telemetry
 
-Todas as mudanças notáveis deste crate. Termos do usuário, na ordem da política em
-`project-guidelines/docs/11-publicacao-semver.md`.
+Todas as mudanças notáveis do namespace `commons_auy::telemetry`, publicado em `commons-auy` 0.1.0.
+Termos do usuário, na ordem da política em `project-guidelines/docs/11-publicacao-semver.md`.
 
 ## [0.1.0] - 2026-12-18
 
@@ -15,12 +15,12 @@ Todas as mudanças notáveis deste crate. Termos do usuário, na ordem da polít
 - Testes de alvo/fases/A-B, prova de custo zero com relógio que não pode ser lido, vetores HMAC e
   prova de que valor sensível não aparece em `Debug`/`Display`.
 - Testes `bottlenecks` (relógio determinístico) e `real_timing` (relógio real): ranking de
-  `elapsed_ns` por operação identifica o gargalo usando somente a API deste crate.
+  `elapsed_ns` por operação identifica o gargalo usando somente a API do namespace.
 
 ### Mudado
 
-- O harness de ranking usa apenas `telemetry-auy`; nenhuma dependência de desenvolvimento aponta
-  para crate ainda não publicado.
+- O harness de ranking usa apenas `commons_auy::telemetry`; o único crate publicado é `commons-auy`.
+  Nenhum contrato depende de módulo interno publicado separadamente.
 
 ### Depreciado
 

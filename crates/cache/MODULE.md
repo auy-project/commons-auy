@@ -9,10 +9,10 @@ adoption: critical
 summary: Conjunto fechado de cacheabilidade com derivação única de Cache-Control e elegibilidade a revalidação.
 roles:
   contract:
-    - src/lib.rs
-    - src/class.rs
+    - src/cache/mod.rs
+    - src/cache/class.rs
   proof:
-    - src/class.test.rs
+    - src/cache/class.test.rs
 public:
   contracts:
     - CacheClass
@@ -21,9 +21,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p cache-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/class.rs, src/class.test.rs]
+read_first: [MODULE.md, src/cache/mod.rs, src/cache/class.rs, src/cache/class.test.rs]
 invariants:
   - id: cache.no_store_never_revalidates
     rule: "NoStore não é revalidável com 304."
@@ -43,6 +43,8 @@ invariants:
 ---
 
 # Classe de cache
+
+> Este diretório é documentação de contrato do namespace `commons_auy::cache` no crate publicado `commons-auy`; não é um crate publicável.
 
 O vocabulário mínimo de cacheabilidade que router e template compartilham. O adaptador aplica o
 header; este módulo decide qual header uma classe produz.

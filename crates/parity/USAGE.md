@@ -1,4 +1,4 @@
-# parity-auy — guia de uso
+# commons_auy::parity — guia de uso
 
 Vocabulário de paridade: o que foi comparado, como, com qual resultado e o que ainda depende de
 pessoa. Use em migrações verificáveis e goldens.
@@ -16,7 +16,7 @@ Não use como parser de DOM, normalizador nem decidente de equivalência semânt
 
 ```toml
 [dependencies]
-parity-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 Para golden dev-only, use `tools/golden.sh`: a divergência é falha; `tools/golden.sh --bless`
@@ -25,7 +25,7 @@ regenera golden e sidecar a partir da fixture versionada. Nenhum desses arquivos
 ## Caminho correto
 
 ```rust
-use parity_auy::{first_difference, ParityReport};
+use commons_auy::parity::{first_difference, ParityReport};
 
 assert_eq!(first_difference(b"abc", b"abd"), Some(2));
 assert_eq!(first_difference(b"abc", b"ab"), Some(2));
@@ -42,9 +42,9 @@ somente modo, resultado e tamanhos; nunca o conteúdo comparado.
 
 ## Integração
 
-- `spec-auy` prova frescor da tabela; `parity-auy` prova igualdade da saída derivada.
-- `diagnostic-auy` transporta a falha quando a paridade diverge.
-- `telemetry-auy` instrumenta `compare_bytes` e `first_difference` em `auy-parity`.
+- `commons_auy::spec` prova frescor da tabela; `commons_auy::parity` prova igualdade da saída derivada.
+- `commons_auy::diagnostic` transporta a falha quando a paridade diverge.
+- `commons_auy::telemetry` instrumenta `compare_bytes` e `first_difference` em `auy-parity`.
 
 ## Invariantes verificadas
 
@@ -59,8 +59,8 @@ somente modo, resultado e tamanhos; nunca o conteúdo comparado.
 ## Verificação
 
 ```sh
-cargo test -p parity-auy
-cargo clippy -p parity-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

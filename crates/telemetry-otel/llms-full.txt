@@ -1,4 +1,6 @@
-# telemetry-otel-auy — contexto completo
+# commons_auy::telemetry_otel — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: permitir export OTLP sem colocar subscriber, exporter ou leitura de `OTEL_*` em biblioteca.
 
@@ -6,11 +8,11 @@ Superfície pública: `Config`, `Endpoint`, `Sampler`, `Guard`, `Error` e, com a
 
 Uso canônico no root:
 ```rust
-use telemetry_otel_auy::{Config, Error, Guard};
+use commons_auy::telemetry_otel::{Config, Error, Guard};
 let config = Config::from_env()?;
-let guard: Guard = telemetry_otel_auy::init(config)?;
+let guard: Guard = commons_auy::telemetry_otel::init(config)?;
 guard.shutdown()?;
-# Ok::<(), Error>(())
+# Ok::<(), commons_auy::telemetry_otel::Error>(())
 ```
 
 Regras:
@@ -22,7 +24,7 @@ Regras:
 - Header de autenticação vem do ambiente do root e não entra em `Config` ou erro.
 - A feature `otlp` é opt-in; sem ela o crate não linka exporter nem subscriber.
 
-Comandos: `cargo test -p telemetry-otel-auy --all-features`, `--no-default-features`, `../../tools/verify.sh`.
+Comandos: `cargo test -p commons-auy --all-features`, `cargo test -p commons-auy --no-default-features`, `./tools/verify.sh`.
 
 Armadilhas: não chamar `init` em biblioteca; não aceitar `http://` remoto; não duplicar nome de span; não logar header.
 

@@ -1,12 +1,14 @@
-# spec-auy — contexto completo
+# commons_auy::spec — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: provar frescor de tabela gerada a partir de TOML normativo, sem conhecer o schema.
 
-Superfície pública: `GeneratedTable`, `GENERATED_MARKER`, `digest`, `Error`. `publish = false`.
+Superfície pública: `GeneratedTable`, `GENERATED_MARKER`, `digest`, `Error`, no namespace `commons_auy::spec`.
 
 Uso canônico:
 ```rust
-use spec_auy::{digest, GeneratedTable};
+use commons_auy::spec::{digest, GeneratedTable};
 let table = GeneratedTable::new("spec/x.toml", "tools/gen.py", digest(b"abc"));
 assert!(table.header().starts_with("// @generated"));
 ```
@@ -22,7 +24,7 @@ Fronteira: não gera tabela, não parseia TOML e não guarda golden; é o elo de
 Instrumentação: `header`, `sha256_hex`, `verify`, `digest` e `hex` em `auy-spec` e
 `auy-spec.internal`; `digest` é usado como gargalo no teste determinístico do telemetry.
 
-Comandos: `cargo test -p spec-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não colocar data no cabeçalho; não aceitar tabela sem marcador; não confundir frescor
 com correção.

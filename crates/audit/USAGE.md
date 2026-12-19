@@ -1,4 +1,4 @@
-# audit-auy — guia de uso
+# commons_auy::audit — guia de uso
 
 Relatório de auditoria com achados ordenados de forma determinística: posição no fonte primeiro,
 depois a ordem declarada das regras pelo dono. Use quando html/css/template precisam produzir o
@@ -16,13 +16,13 @@ Não use para definir as regras, analisar a fonte ou julgar gravidade de domíni
 
 ```toml
 [dependencies]
-audit-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use audit_auy::{Finding, Report, RuleId, Severity};
+use commons_auy::audit::{Finding, Report, RuleId, Severity};
 
 let first = RuleId::try_new("no_empty")?;
 let second = RuleId::try_new("lang_missing")?;
@@ -40,9 +40,9 @@ Regra fora de `order` vem depois das declaradas na mesma posição, visível. `R
 
 ## Integração
 
-- O dono das regras declara `order` e seus testes; `audit-auy` só ordena.
-- `diagnostic-auy` transporta cada achado para fora do crate.
-- `telemetry-auy` instrumenta `push`, `ordered` e `rank` em `auy-audit`.
+- O dono das regras declara `order` e seus testes; `commons_auy::audit` só ordena.
+- `commons_auy::diagnostic` transporta cada achado para fora do crate.
+- `commons_auy::telemetry` instrumenta `push`, `ordered` e `rank` em `auy-audit`.
 
 ## Invariantes verificadas
 
@@ -58,8 +58,8 @@ Regra fora de `order` vem depois das declaradas na mesma posição, visível. `R
 ## Verificação
 
 ```sh
-cargo test -p audit-auy
-cargo clippy -p audit-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

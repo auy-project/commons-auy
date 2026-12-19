@@ -1,4 +1,6 @@
-# semantic-auy — contexto completo
+# commons_auy::semantic — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: nó semântico canônico do MAIA 06 §3 com projeções derivadas e exaustivas.
 
@@ -8,7 +10,7 @@ Superfície pública: `SemanticNode`, `SemanticNodeInput`, `NodeId`, `Nature`, `
 
 Uso canônico:
 ```rust
-use semantic_auy::{Nature, ProjectionKind, SemanticNode, SemanticNodeInput};
+use commons_auy::semantic::{Nature, ProjectionKind, SemanticNode, SemanticNodeInput};
 let node = SemanticNode::try_new(SemanticNodeInput {
     id: "invoice.total".into(),
     name: "Valor total".into(),
@@ -34,7 +36,7 @@ conteúdo sensível.
 Instrumentação: construtores/validadores, `project` e `json` em `auy-semantic` e
 `auy-semantic.internal`; `json` é o projeto mais caro e aparece no ranking de `elapsed_ns`.
 
-Comandos: `cargo test -p semantic-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não criar `a11y.*`; não usar `HashMap` para alternativas; não derivar estado por cor;
 não colocar valor na telemetria.

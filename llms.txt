@@ -1,25 +1,27 @@
 # commons-auy
 
-Bibliotecas Rust reutilizáveis entre as libs AUY. Cada crate responde a uma pergunta estreita e tem
-contrato próprio em `MODULE.md`. Gate único: `./tools/verify.sh`.
+Um único crate Rust publicado, com contratos reutilizáveis entre as libs AUY. Cada contrato é um
+namespace `commons_auy::<nome>`; o cliente depende apenas de `commons-auy = "0.1.0"`. Gate único:
+`./tools/verify.sh`.
 
 - [Resumo executivo e contexto completo](llms-full.txt)
 - [Guia de uso no conjunto](docs/usage/README.md)
-- [Contrato do workspace](MODULE.md)
-- [Decisão multi-módulo e histórico](docs/design/03-transversais-entre-crates.md)
+- [Contrato do crate](MODULE.md)
+- [Superfície única de publicação](docs/adr/0003-superficie-unica-publicacao.md)
 
-## Crates
+## Namespaces (documentação de contrato)
 
-- [diagnostic-auy](crates/diagnostic/llms-full.txt) — envelope de erro, ordem determinística.
-- [operation-auy](crates/operation/llms-full.txt) — identidade `module.operation`.
-- [semantic-auy](crates/semantic/llms-full.txt) — nó semântico e projeções exaustivas.
-- [audit-auy](crates/audit/llms-full.txt) — achados ordenados por posição e regra.
-- [parity-auy](crates/parity/llms-full.txt) — bytes, DOM do consumidor e `Manual`.
-- [spec-auy](crates/spec/llms-full.txt) — frescor de tabela gerada (ferramenta, `publish = false`).
-- [cache-auy](crates/cache/llms-full.txt) — classe de cache e `Cache-Control`.
-- [telemetry-otel-auy](crates/telemetry-otel/llms-full.txt) — export OTLP opcional via Collector.
-- [trust-auy](crates/trust/llms-full.txt) — dono/versão/gatilho de allowlist.
-- [agent-auy](crates/agent/llms-full.txt) — vocabulário fechado de agente e ids opacos.
-- [telemetry-auy](crates/telemetry/llms-full.txt) — instrumentação por função e `elapsed_ns`.
+- [agent](crates/agent/llms-full.txt) — `commons_auy::agent`: fragmentos, eventos e ids opacos.
+- [audit](crates/audit/llms-full.txt) — `commons_auy::audit`: achados ordenados por posição e regra.
+- [cache](crates/cache/llms-full.txt) — `commons_auy::cache`: classe de cache e `Cache-Control`.
+- [diagnostic](crates/diagnostic/llms-full.txt) — `commons_auy::diagnostic`: envelope de erro e ordem fixa.
+- [operation](crates/operation/llms-full.txt) — `commons_auy::operation`: identidade `module.operation`.
+- [parity](crates/parity/llms-full.txt) — `commons_auy::parity`: bytes, DOM do consumidor e `Manual`.
+- [semantic](crates/semantic/llms-full.txt) — `commons_auy::semantic`: nó semântico e projeções exaustivas.
+- [spec](crates/spec/llms-full.txt) — `commons_auy::spec`: frescor de tabela gerada.
+- [telemetry](crates/telemetry/llms-full.txt) — `commons_auy::telemetry`: `auy_trace!` e `elapsed_ns`.
+- [telemetry-otel](crates/telemetry-otel/llms-full.txt) — `commons_auy::telemetry_otel`: export OTLP via Collector.
+- [trust](crates/trust/llms-full.txt) — `commons_auy::trust`: dono/versão/gatilho de allowlist.
 
-Cada crate também tem `USAGE.md` (guia humano) e `README.md` enxuto.
+Cada namespace também tem `USAGE.md` (guia humano) e `README.md` enxuto em seu diretório de
+documentação. As macros `auy_trace!`, `auy_trace_result!` e `diag_compile_error!` ficam na raiz do crate (a última só com `diag-macro`).

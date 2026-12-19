@@ -31,7 +31,7 @@ typos: ## Ortografia do corpus
 	typos
 
 length: ## Limite de 300 linhas por arquivo
-	tools/check_file_length.sh crates
+	tools/check_file_length.sh src
 
 reports: clippy-report coverage ## Relatórios que o Sonar importa
 

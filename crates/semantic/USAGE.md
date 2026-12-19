@@ -1,4 +1,4 @@
-# semantic-auy — guia de uso
+# commons_auy::semantic — guia de uso
 
 A forma única de significado do MAIA: `id`, `name`, `nature`, `value`, `lang`, `status?` e
 `alternative?`, com projeções derivadas do mesmo nó. Use quando html, css, template e router
@@ -18,13 +18,13 @@ o valor chega redigido; o nó valida forma.
 
 ```toml
 [dependencies]
-semantic-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use semantic_auy::{Nature, ProjectionKind, SemanticNode, SemanticNodeInput};
+use commons_auy::semantic::{Nature, ProjectionKind, SemanticNode, SemanticNodeInput};
 
 let node = SemanticNode::try_new(SemanticNodeInput {
     id: "invoice.total".into(),
@@ -49,8 +49,8 @@ sem braço no `match` não compila.
 
 ## Integração
 
-- `operation-auy` nomeia a operação que projeta; `diagnostic-auy` carrega falhas de validação.
-- `telemetry-auy` instrumenta construtores, validadores, `project` e o projetor de JSON interno em
+- `commons_auy::operation` nomeia a operação que projeta; `commons_auy::diagnostic` carrega falhas de validação.
+- `commons_auy::telemetry` instrumenta construtores, validadores, `project` e o projetor de JSON interno em
   `auy-semantic` / `auy-semantic.internal` — o JSON costuma ser o ponto mais caro.
 
 ## Invariantes verificadas
@@ -68,8 +68,8 @@ sem braço no `match` não compila.
 ## Verificação
 
 ```sh
-cargo test -p semantic-auy
-cargo clippy -p semantic-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

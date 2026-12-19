@@ -1,51 +1,44 @@
 # Publicação 0.1.0
 
-**Status: contrato.** Versão `0.1.0` fechada na revisão final de 2026-12-18. Nenhuma versão publicada pode ser reescrita; correção sai como `0.1.1`.
+**Status: contrato.** `commons-auy` `0.1.0`, fechado na revisão final de 2026-12-18. É a primeira
+publicação: não há versão anterior nem baseline semver. Nenhuma versão publicada pode ser
+reescrita; correção sai como `0.1.1`.
 
 ## Escopo
 
-Onze crates no workspace; dez publicáveis e `spec-auy` como ferramenta interna (`publish = false`). Os nomes foram consultados no índice via `cargo search` e não apresentaram conflito; a reserva definitiva acontece no upload.
+Um único crate publicado, `commons-auy`. Os contratos são namespaces dele
+(`commons_auy::<nome>`) e os diretórios em `crates/` são apenas documentação. Nenhum crate interno
+é publicado, não há ordem folha → raiz e não há espera por índice entre publicações. O nome já foi
+consultado no índice via `cargo search`; a reserva definitiva acontece no upload.
 
-## Ordem
+## Pré-requisitos
 
-A ordem é folha → raiz. `telemetry-auy` é a única folha publicável agora: seus testes e dependências não apontam para outro crate do workspace. Os demais dependem de `telemetry-auy`; `telemetry-otel-auy` também.
+- `./tools/verify.sh` verde e changelog `0.1.0` fechado.
+- `cargo package --list -p commons-auy` revisado: sem `target/`, golden, fixture, `.env` ou segredo.
+- `cargo package -p commons-auy --locked` concluído; o `.crate` é retido como artefato de prova.
+- `cargo publish -p commons-auy --dry-run --locked` concluído.
+- Árvore limpa, com commit e tag `v0.1.0` antes do upload.
+- Owners são de time, não conta pessoal; o token está em `~/.cargo/credentials.toml` ou provider
+  do sistema, nunca em `Cargo.toml`, `.cargo/config.toml`, log ou histórico de shell.
 
-```text
-telemetry-auy
-  → agent-auy, audit-auy, cache-auy, diagnostic-auy, operation-auy, parity-auy, semantic-auy, trust-auy
-  → telemetry-otel-auy
-spec-auy: não publicar
-```
-
-Aguardar o índice entre uma publicação e outra. Um `--dry-run` dos consumidores falha enquanto `telemetry-auy` não existir no registry: isso é esperado, não defeito de manifesto.
-
-## Comandos locais
+## Comando de publicação
 
 ```sh
-make check                                      # gate único; não depende de CI
-cargo package -p telemetry-auy --list --allow-dirty
-cargo publish -p telemetry-auy --dry-run --locked --allow-dirty
-cargo publish -p telemetry-auy --locked
-# aguardar índice
-cargo publish -p diagnostic-auy --dry-run --locked --allow-dirty
-cargo publish -p diagnostic-auy --locked
-# ... demais,
-# por fim:
-cargo publish -p telemetry-otel-auy --dry-run --locked --allow-dirty
-cargo publish -p telemetry-otel-auy --locked
+./tools/verify.sh
+cargo package --list -p commons-auy
+cargo package -p commons-auy --locked
+cargo publish -p commons-auy --dry-run --locked
+git tag -a v0.1.0 -m v0.1.0 && git push origin v0.1.0
+cargo publish -p commons-auy --locked
 ```
 
-`--allow-dirty` só é usado enquanto a árvore não estiver limpa; em release oficial, comite e tagueie antes. `--locked` é obrigatório: o release não resolve dependência nova.
-
-## Token e tag
-
-Token fica em `~/.cargo/credentials.toml` ou provider do sistema; nunca em `Cargo.toml`, `.cargo/config.toml`, log ou histórico de shell. Owners são de time, não conta pessoal.
-
-Após o último upload: `git tag -a v0.1.0 -m v0.1.0 && git push origin v0.1.0`. O `.crate` de cada publicação é retido como artefato de prova.
+`--locked` é obrigatório: o release não resolve dependência nova. `--allow-dirty` só é usado em
+ensaio local com árvore suja; em release oficial, comite e tagueie antes. Não existe comando de
+publicação para nenhum outro crate.
 
 ## Não fazer
 
-- Publicar sem `cargo package --list`, `--dry-run` e changelog fechado.
-- Publicar `spec-auy` ou um `.crate` com `target/`, golden, fixture, `.env` ou segredo.
+- Publicar diretório de `crates/` ou apresentar módulo interno como crate do consumidor.
+- Publicar sem `cargo package --list`, `cargo package`, `--dry-run` e changelog fechado.
 - Reutilizar `0.1.0` para corrigir conteúdo; use `0.1.1`.
 - Usar yank como deleção; yank só esconde versão quebrada de novas resoluções.

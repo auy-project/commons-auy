@@ -1,4 +1,4 @@
-# agent-auy — guia de uso
+# commons_auy::agent — guia de uso
 
 Vocabulário fechado da interface de agente: fragmentos, eventos de stream, estado de ferramenta,
 decisão e desfecho de confirmação, além dos ids opacos `ToolId` e `ConfirmationId`.
@@ -16,13 +16,13 @@ Não use para renderizar, registrar tools, autorizar, autenticar pessoas ou apli
 
 ```toml
 [dependencies]
-agent-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use agent_auy::{AgentFragment, AgentStreamEvent, ConfirmationDecision, ToolId};
+use commons_auy::agent::{AgentFragment, AgentStreamEvent, ConfirmationDecision, ToolId};
 
 let tool = ToolId::try_new("search")?;
 assert_eq!(tool.as_str(), "search");
@@ -40,9 +40,9 @@ Ids são opacos e têm alfabetos distintos: `ToolId` aceita `[A-Za-z0-9_-]`; `Co
 
 ## Integração
 
-- `operation-auy` fornece `module.operation`; o adaptador deriva `ToolId`.
-- `diagnostic-auy` transporta falha de id inválido.
-- `telemetry-auy` instrumenta os construtores e validadores em `auy-agent`.
+- `commons_auy::operation` fornece `module.operation`; o adaptador deriva `ToolId`.
+- `commons_auy::diagnostic` transporta falha de id inválido.
+- `commons_auy::telemetry` instrumenta os construtores e validadores em `auy-agent`.
 
 ## Invariantes verificadas
 
@@ -59,8 +59,8 @@ Ids são opacos e têm alfabetos distintos: `ToolId` aceita `[A-Za-z0-9_-]`; `Co
 ## Verificação
 
 ```sh
-cargo test -p agent-auy
-cargo clippy -p agent-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

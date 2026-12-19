@@ -9,11 +9,11 @@ adoption: critical
 summary: Nome canônico module.operation que uma operação tem em span, log, tool e evento, validado uma única vez.
 roles:
   contract:
-    - src/lib.rs
-    - src/id.rs
-    - src/error.rs
+    - src/operation/mod.rs
+    - src/operation/id.rs
+    - src/operation/error.rs
   proof:
-    - src/id.test.rs
+    - src/operation/id.test.rs
 public:
   contracts:
     - Error
@@ -25,9 +25,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p operation-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/id.rs, src/error.rs, src/id.test.rs]
+read_first: [MODULE.md, src/operation/mod.rs, src/operation/id.rs, src/operation/error.rs, src/operation/id.test.rs]
 invariants:
   - id: operation.id_qualified
     rule: "Todo OperationId aceito tem ao menos dois segmentos válidos: módulo e operação."
@@ -52,6 +52,8 @@ invariants:
 ---
 
 # Identidade de operação
+
+> Este diretório é documentação de contrato do namespace `commons_auy::operation` no crate publicado `commons-auy`; não é um crate publicável.
 
 O nome `module.operation` é a chave que atravessa span, log estruturado, tool de agente e evento.
 Este módulo é o único lugar que valida esse texto: os demais derivam dele ou comparam com ele.

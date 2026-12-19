@@ -9,24 +9,24 @@ adoption: critical
 summary: Envelope único de erro com código fechado, mensagem, reprodução, dica e retentativa, ordenado de forma determinística.
 roles:
   contract:
-    - src/lib.rs
-    - src/code.rs
-    - src/error.rs
-    - src/diagnostic.rs
-    - src/message.rs
-    - src/hint.rs
-    - src/reproduce.rs
-    - src/severity.rs
-    - src/compile_error.rs
+    - src/diagnostic/mod.rs
+    - src/diagnostic/code.rs
+    - src/diagnostic/error.rs
+    - src/diagnostic/diagnostic.rs
+    - src/diagnostic/message.rs
+    - src/diagnostic/hint.rs
+    - src/diagnostic/reproduce.rs
+    - src/diagnostic/severity.rs
+    - src/diagnostic/compile_error.rs
   use_case:
-    - src/order.rs
-    - src/text.rs
+    - src/diagnostic/order.rs
+    - src/diagnostic/text.rs
   proof:
-    - src/code.test.rs
-    - src/text.test.rs
-    - src/order.test.rs
-    - tests/contract.rs
-    - tests/ui/diag_compile_error.rs
+    - src/diagnostic/code.test.rs
+    - src/diagnostic/text.test.rs
+    - src/diagnostic/order.test.rs
+    - tests/diagnostic_contract.rs
+    - tests/ui/diagnostic_diag_compile_error.rs
 public:
   contracts:
     - Code
@@ -47,9 +47,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p diagnostic-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/code.rs, src/error.rs, src/order.test.rs]
+read_first: [MODULE.md, src/diagnostic/mod.rs, src/diagnostic/code.rs, src/diagnostic/error.rs, src/diagnostic/order.test.rs]
 invariants:
   - id: diagnostic.code_closed
     rule: "Código é tipo validado; &str arbitrário não atravessa o envelope."
@@ -84,6 +84,8 @@ invariants:
 ---
 
 # Diagnóstico e erro canônico
+
+> Este diretório é documentação de contrato do namespace `commons_auy::diagnostic` no crate publicado `commons-auy`; não é um crate publicável.
 
 O envelope que toda lib AUY usa para transportar falha: `code`, `message`, `reproduce`, `hint`,
 `severity` e `retryable`. Os tipos validam cada parte na construção, e `DiagnosticList` garante a

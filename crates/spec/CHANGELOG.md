@@ -1,6 +1,6 @@
-# Changelog — spec-auy
+# Changelog — commons_auy::spec
 
-Política SemVer 2.0: `project-guidelines/docs/11-publicacao-semver.md`. Crate de ferramenta, `publish = false`; versão 0.1.0 fechada no workspace.
+Política SemVer 2.0: `project-guidelines/docs/11-publicacao-semver.md`. Namespace publicado em `commons-auy` 0.1.0, o único crate publicado; nenhum módulo interno é publicado separadamente.
 
 ## [0.1.0] - 2026-12-18
 

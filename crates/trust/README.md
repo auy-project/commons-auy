@@ -1,14 +1,14 @@
-# trust-auy
+# commons_auy::trust
 
 Registro de política de allowlist com dono, versão e gatilho de reavaliação validados.
 
 ```toml
 [dependencies]
-trust-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
-Documentação: [docs.rs](https://docs.rs/trust-auy/0.1.0/trust_auy/) · [repositório](https://github.com/auy-project/commons-auy).
+Documentação: [docs.rs](https://docs.rs/commons-auy/0.1.0/commons_auy/trust/) · [repositório](https://github.com/auy-project/commons-auy).
 
-O contrato completo, o guia de uso e as decisões ficam no repositório.
+Este diretório documenta o namespace `commons_auy::trust`; o único crate publicado é `commons-auy`. O contrato completo, o guia de uso e as decisões ficam no repositório.
 
 Licença: Apache-2.0 OU MIT.

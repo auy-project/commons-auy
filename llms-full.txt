@@ -1,43 +1,48 @@
 # commons-auy — contexto completo para agentes
 
-Objetivo: caminho canônico para o que é reutilizável entre as libs AUY. Não é um framework, não tem
-um propósito único e não cria tipos que obriguem o workspace a depender de `html-auy`, `axum` ou
-`tokio`.
+Objetivo: único crate publicado da família AUY e caminho canônico para o que é reutilizável entre
+as libs AUY. Não é um framework e não cria tipos que obriguem o consumidor a depender de
+`html-auy`, `axum` ou `tokio`. O cliente declara apenas `commons-auy = "0.1.0"`.
 
 ## Estrutura
 
-Workspace com dez crates em `crates/`, cada um com `MODULE.md` (contrato), `USAGE.md` (guia),
-`llms-full.txt` (contexto), `README.md` enxuto, `CHANGELOG.md` e licenças. Gate único:
+Uma superfície, onze namespaces: o código em `src/<nome>/`, os testes de integração em `tests/` e
+a documentação de contrato em `crates/<nome>/` (`MODULE.md`, `README.md`, `USAGE.md`,
+`CHANGELOG.md`, `llms-full.txt` e licenças). Nenhum desses diretórios é publicado. Gate único:
 `./tools/verify.sh`.
 
-|Crate|Contrato|
+|Namespace|Contrato|
 |---|---|
-|diagnostic|Erro com `code`, `message`, `reproduce`, `hint`, severidade, retry e ordem fixa|
-|operation|`module.operation` validado uma vez; mesmo nome em span/log/tool/evento|
-|semantic|Nó MAIA 06 §3 e projeções `semantic/json/summary/trace/telemetry/visual/voice/cli`|
-|audit|Achado com `RuleId`, posição e gravidade; ordem por posição e array do dono|
-|parity|`Bytes` automático, `Dom` do consumidor, `Manual` nunca verde; `first_difference`|
-|spec|Cabeçalho `@generated` e SHA-256 do insumo; `publish = false`|
-|cache|`Public`/`Private`/`NoStore`, `Cache-Control` derivado e revalidação|
-|trust|`Owner` e `PolicyRecord`: dono, versão e gatilho validados|
-|agent|Fragmentos, eventos, estados, decisões e ids `ToolId`/`ConfirmationId`|
-|telemetry|`auy_trace!`/`auy_trace_result!`, `Clock`, allowlist, redação, HMAC, spans `DEBUG`, A/B|
-|telemetry-otel|Feature `otlp`, `Config`, `Endpoint`, `Sampler`, `Guard`, exporter via Collector|
+|`agent`|Fragmentos, eventos, estados, decisões e ids `ToolId`/`ConfirmationId`|
+|`audit`|Achado com `RuleId`, posição e gravidade; ordem por posição e array do dono|
+|`cache`|`Public`/`Private`/`NoStore`, `Cache-Control` derivado e revalidação|
+|`diagnostic`|Erro com `code`, `message`, `reproduce`, `hint`, severidade e ordem fixa|
+|`operation`|`module.operation` validado uma vez; mesmo nome em span/log/tool/evento|
+|`parity`|`Bytes` automático, `Dom` do consumidor, `Manual` nunca verde; `first_difference`|
+|`semantic`|Nó MAIA 06 §3 e projeções `semantic/json/summary/trace/telemetry/visual/voice/cli`|
+|`spec`|Cabeçalho `@generated` e SHA-256 do insumo|
+|`telemetry`|`auy_trace!`/`auy_trace_result!`, `Clock`, allowlist, redação, HMAC, spans `DEBUG`, A/B|
+|`telemetry_otel`|Feature `otlp`, `Config`, `Endpoint`, `Sampler`, `Guard`, exporter via Collector|
+|`trust`|`Owner` e `PolicyRecord`: dono, versão e gatilho validados|
+
+As macros `auy_trace!`, `auy_trace_result!` e `diag_compile_error!` são exportadas na raiz do crate
+(a última só com `diag-macro`); `telemetry_otel::init` só com `otlp`. Features: `default = []`, `diag-macro`, `otlp`.
 
 ## Regras de composição
 
-- `operation-auy` é a chave: o mesmo `module.operation` aparece no código de diagnóstico, no span e
-  no toolname derivado.
-- `diagnostic-auy` transporta falhas; não redige conteúdo sensível nem executa comando.
-- `semantic-auy` é a forma única de significado; não crie `a11y.*` nem projeção paralela.
-- `audit-auy` ordena achados; as regras pertencem ao crate dono.
-- `parity-auy` distingue medição de veredito; ausência de medição não é verde.
-- `spec-auy` prova frescor; o schema e o gerador pertencem ao dono.
-- `cache-auy` deriva header; o adaptador o aplica.
-- `trust-auy` é dado validado, não autorização.
-- `agent-auy` nomeia fragmentos e decisões; não concede permissão.
-- `telemetry-auy` emite; o binário instala subscriber, sampler e exporter. Biblioteca nunca chama
-  `set_global_default`.
+- `commons_auy::operation` é a chave: o mesmo `module.operation` aparece no código de diagnóstico,
+  no span e no toolname derivado.
+- `commons_auy::diagnostic` transporta falhas; não redige conteúdo sensível nem executa comando.
+- `commons_auy::semantic` é a forma única de significado; não crie `a11y.*` nem projeção paralela.
+- `commons_auy::audit` ordena achados; as regras pertencem ao dono do domínio.
+- `commons_auy::parity` distingue medição de veredito; ausência de medição não é verde.
+- `commons_auy::spec` prova frescor; o schema e o gerador pertencem ao dono.
+- `commons_auy::cache` deriva header; o adaptador o aplica.
+- `commons_auy::trust` é dado validado, não autorização.
+- `commons_auy::agent` nomeia fragmentos e decisões; não concede permissão.
+- `commons_auy::telemetry` emite; o binário instala subscriber, sampler e exporter. Biblioteca
+  nunca chama `set_global_default`.
+- `commons_auy::telemetry_otel` concentra a configuração do Collector e a inicialização do root.
 
 ## Instrumentação
 
@@ -50,29 +55,28 @@ Acessores triviais e `const fn` ficam fora da regra de decisão; `cache_control`
 
 Gates: `obs.instrument` (testes de telemetria), `obs.instrument.coverage`
 (`tools/check_instrumentation.sh`), `obs.instrument.coverage.per_function` ainda `not_measured`.
-`pkg.check` também está `not_measured` até `telemetry-auy` ser publicado; a ordem é telemetry →
-consumidores.
+`api.semver` parte de `0.1.0`: a primeira publicação não tem baseline.
 
-## Estado da proposta
+## Produto publicado
 
-Onze crates: os dez do layout original mais `telemetry-otel-auy`, o adaptador OTLP. `telemetry-auy`
-agora entrega allowlist, redação fail-closed, `Redacted`, HMAC-SHA256 e `Telemetry`. `telemetry-otel-auy`
-entrega feature `otlp` opt-in, exporter gRPC via Collector, sampler head e `Guard::shutdown` com
-timeout. `diagnostic-auy` entrega `diag_compile_error!` na feature `diag-macro`; `parity-auy` entrega
-harness de golden dev-only. `spec` é ferramenta por decisão. A migração dos consumidores (`html`,
-`template`, `css`, `router`) acontece nos repositórios deles.
+`commons-auy` `0.1.0`: uma superfície, namespaces em vez de crates membros, um único
+`cargo publish -p commons-auy --locked`. Nenhum diretório de `crates/` é publicado e nenhum nome de
+módulo interno aparece como dependência do consumidor. A decisão está em
+`docs/adr/0003-superficie-unica-publicacao.md`; o procedimento em `docs/ops/publicacao.md`.
+A migração dos consumidores (`html`, `template`, `css`, `router`) acontece nos repositórios deles.
 
 ## Comandos
 
 ```sh
 ./tools/verify.sh
-cargo test -p telemetry-auy --test bottlenecks -- --nocapture
-cargo test -p telemetry-auy --test real_timing -- --nocapture
+cargo test -p commons-auy
+cargo test -p commons-auy --test telemetry_bottlenecks -- --nocapture
+cargo test -p commons-auy --test telemetry_real_timing -- --nocapture
 ./tools/check_instrumentation.sh
 ```
 
 ## Leitura recomendada
 
-`llms.txt` (índice) → `docs/usage/README.md` (resumo) → `MODULE.md` do crate tocado → `USAGE.md` →
-`llms-full.txt` do crate. Em conflito, o `MODULE.md` do crate vence; o desenho em `docs/design/` não
-é contrato.
+`llms.txt` (índice) → `docs/usage/README.md` (resumo) → `MODULE.md` do namespace tocado →
+`USAGE.md` → `llms-full.txt` do namespace. Em conflito, o `MODULE.md` raiz vence; o desenho em
+`docs/design/` não é contrato.

@@ -1,4 +1,6 @@
-# agent-auy — contexto completo
+# commons_auy::agent — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: conjuntos fechados da interface de agente com ids opacos validados.
 
@@ -7,7 +9,7 @@ Superfície pública: `AgentFragment`, `AgentSpeaker`, `AgentStreamEvent`, `Agen
 
 Uso canônico:
 ```rust
-use agent_auy::{AgentStreamEvent, ToolId};
+use commons_auy::agent::{AgentStreamEvent, ToolId};
 let fragment = AgentStreamEvent::Tool.fragment(); // => AgentFragment::ToolCard
 ```
 
@@ -23,7 +25,7 @@ região viva/acessibilidade (isso é do html).
 Instrumentação: construtores e validadores emitem spans `DEBUG` nos alvos `auy-agent` e
 `auy-agent.internal`.
 
-Comandos: `cargo test -p agent-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não confundir os alfabetos dos ids; não derivar permissão de decisão; não criar enum
 paralelo.

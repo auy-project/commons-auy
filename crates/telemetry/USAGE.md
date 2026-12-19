@@ -1,17 +1,17 @@
-# telemetry-auy — guia de uso
+# commons_auy::telemetry — guia de uso
 
 Instrumentação por função das libs AUY com `tracing`: span `DEBUG`, `elapsed_ns`, `outcome` e `variant`,
 sem subscriber global em biblioteca. Use para medir operações e identificar gargalos com logs
 estruturados.
 
-## Estado atual do crate
+## Estado atual do namespace
 
 Implementado: `auy_trace!`, `auy_trace_result!`, `Clock`/`StdClock`/`set_clock`, testes de alvos,
 fases, A/B, custo zero, ranking determinístico e medição com relógio real.
 
 Também implementados: `Field`, `PolicyFields`, `RedactionPolicy`, `Projected`, `Redacted`,
-`PseudonymKey`, `Pseudonym` (HMAC-SHA256) e `Telemetry`. O exporter OTLP pertence ao crate
-`telemetry-otel-auy`, habilitado pela feature `otlp` no composition root.
+`PseudonymKey`, `Pseudonym` (HMAC-SHA256) e `Telemetry`. O exporter OTLP pertence ao namespace
+`commons_auy::telemetry_otel`, habilitado pela feature `otlp` no composition root.
 
 ## Quando usar
 
@@ -25,14 +25,13 @@ Não use para logar argumentos: as macros não capturam `Debug`. Não instale su
 
 ```toml
 [dependencies]
-telemetry-auy = "0.1.0"
-tracing = "0.1"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use telemetry_auy::{auy_trace, auy_trace_result};
+use commons_auy::telemetry::{auy_trace, auy_trace_result};
 
 pub fn compute(value: u32) -> u32 {
     auy_trace!(public, "demo", "demo.compute", { value + 1 })
@@ -57,7 +56,7 @@ pub fn parse(text: &str) -> Result<u32, ()> {
 instrumentação:
 
 ```rust
-use telemetry_auy::{set_clock, Clock};
+use commons_auy::telemetry::{set_clock, Clock};
 
 struct Fixed;
 impl Clock for Fixed {
@@ -77,8 +76,8 @@ interior. `tracing-opentelemetry` e o Collector derivam métricas de `<op>_secon
 ## Prova de gargalo
 
 ```sh
-cargo test -p telemetry-auy --test bottlenecks -- --nocapture
-cargo test -p telemetry-auy --test real_timing -- --nocapture
+cargo test -p commons-auy --test telemetry_bottlenecks -- --nocapture
+cargo test -p commons-auy --test telemetry_real_timing -- --nocapture
 ```
 
 O primeiro usa relógio determinístico e afirma que a operação marcada lenta lidera o ranking; o
@@ -89,13 +88,13 @@ segundo usa o relógio real e imprime os totais acumulados por operação.
 - Não criar target por função: só os dois níveis canônicos.
 - Não capturar argumento por `Debug` nem logar PII no nome da operação.
 - Não instalar `set_global_default` em teste paralelo; use dispatcher local.
-- Não usar os tipos de política ainda não implementados como se fossem estáveis.
+- Não tratar política ausente como permissão: a allowlist é fail-closed.
 
 ## Verificação
 
 ```sh
-cargo test -p telemetry-auy
-cargo clippy -p telemetry-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

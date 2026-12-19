@@ -1,4 +1,4 @@
-# telemetry-otel-auy — guia de uso
+# commons_auy::telemetry_otel — guia de uso
 
 Liga a instrumentação `auy_trace!` ao OpenTelemetry sem colocar subscriber ou exporter em biblioteca. A telemetria só sai do processo quando o root chama `init` com um endpoint de Collector.
 
@@ -12,7 +12,7 @@ Liga a instrumentação `auy_trace!` ao OpenTelemetry sem colocar subscriber ou 
 
 ```toml
 [dependencies]
-telemetry-otel-auy = { version = "0.1.0", features = ["otlp"] }
+commons-auy = { version = "0.1.0", features = ["otlp"] }
 ```
 
 A feature `otlp` é opt-in. Sem ela, `init` não existe e nenhuma dependência de export é linkada.
@@ -20,11 +20,11 @@ A feature `otlp` é opt-in. Sem ela, `init` não existe e nenhuma dependência d
 ## Caminho correto
 
 ```rust
-use telemetry_otel_auy::{Config, Error, Guard};
+use commons_auy::telemetry_otel::{Config, Error, Guard};
 
 fn main() -> Result<(), Error> {
     let config = Config::from_env()?;
-    let guard: Guard = telemetry_otel_auy::init(config)?;
+    let guard: Guard = commons_auy::telemetry_otel::init(config)?;
     // ... aplicação ...
     guard.shutdown()
 }
@@ -47,13 +47,13 @@ fn main() -> Result<(), Error> {
 
 ## Integração
 
-O subscriber converte spans `auy-<módulo>` em spans OTel. O nome `module.operacao` vem de `operation-auy`; `elapsed_ns`, `outcome` e `variant` vêm de `telemetry-auy`. Nenhum argumento é capturado por `Debug`.
+O subscriber converte spans `auy-<módulo>` em spans OTel. O nome `module.operation` vem de `commons_auy::operation`; `elapsed_ns`, `outcome` e `variant` vêm de `commons_auy::telemetry`. Nenhum argumento é capturado por `Debug`.
 
 ## Verificação
 
 ```sh
-cargo test -p telemetry-otel-auy --all-features
-cargo test -p telemetry-otel-auy --no-default-features
+cargo test -p commons-auy --all-features
+cargo test -p commons-auy --no-default-features
 ./tools/verify.sh
 ```
 

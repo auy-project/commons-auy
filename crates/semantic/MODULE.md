@@ -9,18 +9,18 @@ adoption: critical
 summary: A mesma verdade com id, nome, natureza, valor, idioma, estado e alternativa, mais projeções derivadas com registro exaustivo.
 roles:
   contract:
-    - src/lib.rs
-    - src/nature.rs
-    - src/status.rs
-    - src/lang.rs
-    - src/alternative.rs
-    - src/node.rs
-    - src/projection.rs
-    - src/error.rs
+    - src/semantic/mod.rs
+    - src/semantic/nature.rs
+    - src/semantic/status.rs
+    - src/semantic/lang.rs
+    - src/semantic/alternative.rs
+    - src/semantic/node.rs
+    - src/semantic/projection.rs
+    - src/semantic/error.rs
   proof:
-    - src/lang.test.rs
-    - src/node.test.rs
-    - src/projection.test.rs
+    - src/semantic/lang.test.rs
+    - src/semantic/node.test.rs
+    - src/semantic/projection.test.rs
 public:
   contracts:
     - Alternative
@@ -42,9 +42,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p semantic-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/node.rs, src/projection.rs, src/node.test.rs]
+read_first: [MODULE.md, src/semantic/mod.rs, src/semantic/node.rs, src/semantic/projection.rs, src/semantic/node.test.rs]
 invariants:
   - id: semantic.contract_fields
     rule: "Id é token minúsculo validado; nenhum nó existe sem id, nome, natureza, valor e idioma."
@@ -79,6 +79,8 @@ invariants:
 ---
 
 # Nó semântico
+
+> Este diretório é documentação de contrato do namespace `commons_auy::semantic` no crate publicado `commons-auy`; não é um crate publicável.
 
 A forma única de significado do MAIA 06 §3: `id`, `name`, `nature`, `value`, `lang`,
 `status?` e `alternative?`. Este módulo é a definição canônica em Rust; html e css hoje têm

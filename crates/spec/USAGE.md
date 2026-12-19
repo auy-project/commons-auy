@@ -1,4 +1,4 @@
-# spec-auy — guia de uso
+# commons_auy::spec — guia de uso
 
 Contrato de tabela gerada: cabeçalho determinístico e hash SHA-256 do insumo normativo. Use quando
 um arquivo Rust derivado de TOML precisa provar que está em dia sem conhecer o schema do dono.
@@ -13,17 +13,17 @@ Não use para parsear TOML, gerar a tabela nem definir o schema: isso permanece 
 
 ## Instalação
 
-Crate de ferramenta (`publish = false`), dependência de caminho no workspace:
+O namespace `spec` faz parte do crate `commons-auy`; o consumidor não usa dependência de caminho.
 
 ```toml
 [dependencies]
-spec-auy = { path = "crates/spec" }
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use spec_auy::{digest, GeneratedTable, GENERATED_MARKER};
+use commons_auy::spec::{digest, GeneratedTable, GENERATED_MARKER};
 
 let source = b"elements = []";
 let table = GeneratedTable::new("spec/elements.toml", "tools/gen_spec.py", digest(source));
@@ -38,8 +38,8 @@ o cabeçalho canônico, com `Error::HeaderMismatch`.
 
 ## Integração
 
-- `parity-auy` compara a saída derivada; `spec-auy` prova frescor da tabela.
-- `telemetry-auy` instrumenta `header`, `sha256_hex`, `verify`, `digest` e `hex` em `auy-spec`.
+- `commons_auy::parity` compara a saída derivada; `commons_auy::spec` prova frescor da tabela.
+- `commons_auy::telemetry` instrumenta `header`, `sha256_hex`, `verify`, `digest` e `hex` em `auy-spec`.
 - O gerador de cada crate dono continua dentro do próprio crate.
 
 ## Invariantes verificadas
@@ -55,8 +55,8 @@ o cabeçalho canônico, com `Error::HeaderMismatch`.
 ## Verificação
 
 ```sh
-cargo test -p spec-auy
-cargo clippy -p spec-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

@@ -9,11 +9,11 @@ adoption: critical
 summary: Declaração mínima de uma allowlist com dono, versão e gatilho de reavaliação, como dado validado e não como autoridade.
 roles:
   contract:
-    - src/lib.rs
-    - src/policy.rs
-    - src/error.rs
+    - src/trust/mod.rs
+    - src/trust/policy.rs
+    - src/trust/error.rs
   proof:
-    - src/policy.test.rs
+    - src/trust/policy.test.rs
 public:
   contracts:
     - Error
@@ -25,9 +25,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p trust-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/policy.rs, src/error.rs, src/policy.test.rs]
+read_first: [MODULE.md, src/trust/mod.rs, src/trust/policy.rs, src/trust/error.rs, src/trust/policy.test.rs]
 invariants:
   - id: trust.owner_required
     rule: "Política sem dono não existe; dono vazio é recusado."
@@ -47,6 +47,8 @@ invariants:
 ---
 
 # Registro de política de confiança
+
+> Este diretório é documentação de contrato do namespace `commons_auy::trust` no crate publicado `commons-auy`; não é um crate publicável.
 
 Qualquer allowlist (renderer de terceiro, auditoria de CSS, conteúdo de usuário) precisa declarar
 quem responde por ela, qual versão está valendo e o que força reavaliação. O módulo dá forma a essa

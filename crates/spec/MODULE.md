@@ -9,11 +9,11 @@ adoption: critical
 summary: Cabeçalho canônico e hash do insumo para tabelas derivadas de TOML normativo, sem conhecer o schema do dono.
 roles:
   contract:
-    - src/lib.rs
-    - src/table.rs
-    - src/error.rs
+    - src/spec/mod.rs
+    - src/spec/table.rs
+    - src/spec/error.rs
   proof:
-    - src/table.test.rs
+    - src/spec/table.test.rs
 public:
   contracts:
     - Error
@@ -25,9 +25,9 @@ data:
   tables: []
   migrations: []
 commands:
-  test: cargo test -p spec-auy
+  test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-read_first: [MODULE.md, src/lib.rs, src/table.rs, src/error.rs, src/table.test.rs]
+read_first: [MODULE.md, src/spec/mod.rs, src/spec/table.rs, src/spec/error.rs, src/spec/table.test.rs]
 invariants:
   - id: spec.digest_pinned
     rule: "O hash do insumo é SHA-256 e o hexadecimal é minúsculo."
@@ -47,6 +47,8 @@ invariants:
 ---
 
 # Contrato de tabela gerada
+
+> Este diretório é documentação de contrato do namespace `commons_auy::spec` no crate publicado `commons-auy`; não é um crate publicável.
 
 O elo comum entre as tabelas derivadas de `spec/*.toml` em html e css: o arquivo gerado se
 identifica por um cabeçalho estável e o insumo é pinado por SHA-256. O schema continua no

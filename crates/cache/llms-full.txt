@@ -1,4 +1,6 @@
-# cache-auy — contexto completo
+# commons_auy::cache — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: conjunto fechado de cacheabilidade com header derivado e elegibilidade a revalidação.
 
@@ -7,7 +9,7 @@ Superfície pública: `CacheClass` (`Public`, `Private`, `NoStore`, `ALL`), `cac
 
 Uso canônico:
 ```rust
-use cache_auy::CacheClass;
+use commons_auy::cache::CacheClass;
 assert_eq!(CacheClass::Public.cache_control(), "public, no-cache");
 assert!(!CacheClass::NoStore.allows_revalidation());
 ```
@@ -23,7 +25,7 @@ Fronteira: não trata ETag, Vary, cookie, autorização nem escrita de header; o
 Instrumentação: spans `DEBUG` em `auy-cache` para `cache.class.cache_control` e
 `cache.class.allows_revalidation`.
 
-Comandos: `cargo test -p cache-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não aceitar header livre; não usar booleano de cacheável; não deduzir imutabilidade.
 

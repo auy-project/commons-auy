@@ -1,4 +1,6 @@
-# trust-auy — contexto completo
+# commons_auy::trust — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: declarar uma política de allowlist com dono, versão e gatilho de reavaliação como dado
 validado, não como autoridade.
@@ -7,7 +9,7 @@ Superfície pública: `Owner`, `PolicyRecord`, `Error`, `TextReason`.
 
 Uso canônico:
 ```rust
-use trust_auy::PolicyRecord;
+use commons_auy::trust::PolicyRecord;
 let policy = PolicyRecord::try_new("auy-log", "v1", "allowlist.update")?;
 assert_eq!(policy.owner().as_str(), "auy-log");
 ```
@@ -23,7 +25,7 @@ Fronteira: não contém a allowlist, não compara conteúdo, não autoriza; isso
 Instrumentação: `Owner::try_new`, `PolicyRecord::try_new` e `validate` emitem spans `DEBUG` nos
 alvos `auy-trust` e `auy-trust.internal`.
 
-Comandos: `cargo test -p trust-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não tratar registro como selo de segurança; não usar valor sensível no dono/gatilho;
 não aceitar política vazia por conveniência.

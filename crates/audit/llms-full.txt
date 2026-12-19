@@ -1,4 +1,6 @@
-# audit-auy — contexto completo
+# commons_auy::audit — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: achado com regra nomeada e posição, reunido num relatório com ordem determinística.
 
@@ -6,7 +8,7 @@ Superfície pública: `RuleId`, `Finding`, `Report`, `Severity`, `Error`.
 
 Uso canônico:
 ```rust
-use audit_auy::{Finding, Report, RuleId, Severity};
+use commons_auy::audit::{Finding, Report, RuleId, Severity};
 let rule = RuleId::try_new("no_empty")?;
 let mut report = Report::new();
 report.push(Finding::new(rule, 0, Severity::Error));
@@ -24,7 +26,7 @@ Fronteira: não contém as regras, a análise, a fonte auditada nem a gravidade 
 Instrumentação: `push`, `ordered` e `rank` emitem spans `DEBUG` nos alvos `auy-audit` e
 `auy-audit.internal`.
 
-Comandos: `cargo test -p audit-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não usar `HashMap` para ordem; não descartar regra desconhecida; não comparar posições
 de arquivos diferentes.

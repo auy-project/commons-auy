@@ -1,4 +1,4 @@
-# trust-auy — guia de uso
+# commons_auy::trust — guia de uso
 
 Registro mínimo de uma política de confiança: quem responde (`Owner`), qual versão da allowlist
 vale e o que força reavaliação. Use para dar forma a uma declaração antes de registrar um renderer,
@@ -16,13 +16,13 @@ Não use para decidir o que está na allowlist, comparar conteúdo ou autorizar 
 
 ```toml
 [dependencies]
-trust-auy = "0.1.0"
+commons-auy = "0.1.0"
 ```
 
 ## Caminho correto
 
 ```rust
-use trust_auy::{Owner, PolicyRecord};
+use commons_auy::trust::{Owner, PolicyRecord};
 
 let owner = Owner::try_new("auy-log")?;
 let policy = PolicyRecord::try_new("auy-log", "v1", "allowlist.update")?;
@@ -36,9 +36,9 @@ segurança.
 
 ## Integração
 
-- `audit-auy` usa a política para nomear a regra que a reavalia.
-- `operation-auy` nomeia a operação que aplica a política.
-- `telemetry-auy` instrumenta `try_new` e o validador interno em `auy-trust`.
+- `commons_auy::audit` usa a política para nomear a regra que a reavalia.
+- `commons_auy::operation` nomeia a operação que aplica a política.
+- `commons_auy::telemetry` instrumenta `try_new` e o validador interno em `auy-trust`.
 
 ## Invariantes verificadas
 
@@ -53,8 +53,8 @@ segurança.
 ## Verificação
 
 ```sh
-cargo test -p trust-auy
-cargo clippy -p trust-auy --all-targets -- -D warnings
+cargo test -p commons-auy
+cargo clippy -p commons-auy --all-targets -- -D warnings
 ```
 
 Contrato completo: [`MODULE.md`](MODULE.md). Uso no conjunto: [docs/usage](../../docs/usage/).

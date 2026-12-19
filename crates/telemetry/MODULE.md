@@ -12,9 +12,10 @@ data:
   tables: []
   migrations: migrations/
 commands:
-  test: cargo test -p telemetry-auy
-  verify: cargo clippy -p telemetry-auy --all-targets -- -D warnings && cargo test -p telemetry-auy
+  test: cargo test -p commons-auy
+  verify: ./tools/verify.sh
   context: cat crates/telemetry/MODULE.md
+read_first: [MODULE.md, src/telemetry/mod.rs, src/telemetry/telemetry.rs, tests/telemetry_bottlenecks.rs]
 invariants:
   - id: telemetry.fail_closed
     rule: "Campo fora da allowlist não é emitido; ausência de política nega o campo."
@@ -50,11 +51,13 @@ invariants:
 
 # Política de telemetria e redação
 
+> Este diretório é documentação de contrato do namespace `commons_auy::telemetry` no crate publicado `commons-auy`; não é um crate publicável.
+
 
 Implementados: `auy_trace!`, `auy_trace_result!`, `Clock`, `StdClock`, `set_clock`, `Field`,
 `PolicyFields`, `RedactionPolicy`, `Projected`, `Redacted`, `PseudonymKey`, `Pseudonym` e
 `Telemetry`, com testes de alvos, fases, A/B, custo zero, ranking de `elapsed_ns`, allowlist,
-redação e vetores HMAC. O export OTLP vive no crate de adaptação `telemetry-otel-auy`; este módulo
+redação e vetores HMAC. O export OTLP vive no namespace `commons_auy::telemetry_otel`; este módulo
 não instala subscriber e não lê configuração de ambiente.
 
 ## Allowlist e redação
@@ -71,7 +74,7 @@ quando não há chave instalada. Nenhum tipo lê segredo do ambiente.
 
 ## Instrumentação por função
 
-`auy_trace!` e `auy_trace_result!` são as estruturas canônicas de todas as crates AUY.
+`auy_trace!` e `auy_trace_result!` são as estruturas canônicas de todos os namespaces AUY.
 `auy_trace!(public, "modulo", "op", { ... })` emite em `target = "auy-<módulo>"`;
 `auy_trace!(internal, ...)` emite em `auy-<módulo>.internal`. O sufixo é a válvula que evita debug
 desgovernado: ligar só o target público mostra a superfície; ligar o interno acrescenta as funções

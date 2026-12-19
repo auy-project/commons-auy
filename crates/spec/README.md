@@ -1,14 +1,14 @@
-# spec-auy
+# commons_auy::spec
 
-Contrato de tabela gerada: cabeçalho determinístico e hash SHA-256 do insumo normativo. Crate de ferramenta, `publish = false`.
+Contrato de tabela gerada no namespace `commons_auy::spec`: cabeçalho determinístico e hash SHA-256 do insumo normativo.
 
 ```toml
 [dependencies]
-spec-auy = { path = "crates/spec" }
+commons-auy = "0.1.0"
 ```
 
-Documentação: [repositório](https://github.com/auy-project/commons-auy).
+Documentação: [docs.rs](https://docs.rs/commons-auy/0.1.0/commons_auy/spec/) · [repositório](https://github.com/auy-project/commons-auy).
 
-O contrato completo, o guia de uso e as decisões ficam no repositório.
+Este diretório documenta o namespace `commons_auy::spec`; o único crate publicado é `commons-auy`. O contrato completo, o guia de uso e as decisões ficam no repositório.
 
 Licença: Apache-2.0 OU MIT.

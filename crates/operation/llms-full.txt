@@ -1,4 +1,6 @@
-# operation-auy — contexto completo
+# commons_auy::operation — contexto completo
+
+> Namespace do crate publicado `commons-auy`; este diretório é documentação, não um crate publicável.
 
 Objetivo: validar uma única vez o nome `module.operation` usado por span, log, tool e evento.
 
@@ -6,7 +8,7 @@ Superfície pública: `OperationId`, `ModuleName`, `Error`, `IdReason`.
 
 Uso canônico:
 ```rust
-use operation_auy::OperationId;
+use commons_auy::operation::OperationId;
 let id = OperationId::try_new("router.asset.missing")?;
 assert_eq!(id.module().as_str(), "router");
 assert_eq!(id.operation(), "asset.missing");
@@ -24,7 +26,7 @@ do registry do crate dono.
 Instrumentação: `OperationId::try_new`, `ModuleName::try_new`, validadores e `split` emitem spans
 `DEBUG` nos alvos `auy-operation` e `auy-operation.internal`.
 
-Comandos: `cargo test -p operation-auy`; `./tools/verify.sh`.
+Comandos: `cargo test -p commons-auy`; `./tools/verify.sh`.
 
 Armadilhas: não passar `&str` direto a `span!`/toolname; não concatenar sem validar; não comparar
 por prefixo; não confundir módulo com o primeiro segmento da operação.
