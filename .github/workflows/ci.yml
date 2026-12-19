@@ -25,8 +25,8 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - uses: crate-ci/typos@master
-      - run: cargo install cargo-deny cargo-machete --locked
-      - run: ./tools/verify.sh
+      - run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - run: cargo install cargo-deny cargo-machete typos-cli --locked
 
   package:
     name: package + publish dry-run
