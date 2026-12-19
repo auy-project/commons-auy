@@ -77,3 +77,10 @@ a mudança de caminho não exija ajuste em código de terceiros que use os nomes
 
 Necessidade real de versionar um contrato em ritmo diferente do crate, conflito de nomes que exija
 separação de namespaces, ou exigência de consumidor que só aceite publicação independente.
+
+## Atualização — co-localização MAIA (2026-12-19)
+
+O corpo desta ADR permanece como registro da decisão de publicação. O layout da documentação foi
+refinado: os dossiês antes em `crates/<nome>/` passaram a viver em `src/<nome>/`, junto ao código
+e à prova colocalizada. O módulo é a unidade de contexto, trabalho e verificação; nenhum `Cargo.toml`
+foi criado e o comando de publicação continua `cargo publish -p commons-auy --locked`.

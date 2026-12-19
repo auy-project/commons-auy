@@ -5,6 +5,10 @@ código de `router-auy`, `html-auy`, `template-auy` e `css-auy`. O `commons-auy`
 multi-módulo e os candidatos foram implementados como crates em `commons-auy/crates/`, cada um com
 `MODULE.md`; o gate do workspace é `./tools/verify.sh`.
 
+> **Atualização:** a superfície única e a co-localização MAIA prevalecem: os dossiês de contrato
+> vivem hoje em `src/<nome>/`, junto ao código e à prova. O layout `crates/` descrito abaixo é o
+> registro histórico do levantamento.
+
 ## 1. Método
 
 - **Critério de transversal:** o mesmo conceito, com a mesma responsabilidade, aparece em dois ou

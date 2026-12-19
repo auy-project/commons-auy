@@ -50,19 +50,19 @@ fn missing_asset() -> Result<Diagnostic, commons_auy::diagnostic::Error> {
 
 | Namespace | Contrato |
 |---|---|
-| [`agent`](crates/agent/MODULE.md) | Vocabulário fechado de fragmentos, eventos de stream e decisões de confirmação. |
-| [`audit`](crates/audit/MODULE.md) | Achados com regra nomeada, posição e ordem determinística. |
-| [`cache`](crates/cache/MODULE.md) | Classe de cacheabilidade e header derivado, total sobre o enum. |
-| [`diagnostic`](crates/diagnostic/MODULE.md) | Envelope de erro canônico, com ordem estável e reprodução. |
-| [`operation`](crates/operation/MODULE.md) | Identidade `module.operation` usada por span, log, tool e evento. |
-| [`parity`](crates/parity/MODULE.md) | Comparação de bytes; DOM e julgamento humano ficam marcados como evidência. |
-| [`semantic`](crates/semantic/MODULE.md) | Nó semântico com projeções derivadas por `match` exaustivo. |
-| [`spec`](crates/spec/MODULE.md) | Cabeçalho canônico e frescor por hash de tabela gerada. |
-| [`telemetry`](crates/telemetry/MODULE.md) | Política de campos, redação fail-closed e instrumentação por função. |
-| [`telemetry_otel`](crates/telemetry-otel/MODULE.md) | Adaptador OTLP opcional, inicializado explicitamente pelo composition root. |
-| [`trust`](crates/trust/MODULE.md) | Registro de política: dono, versão da allowlist e gatilho de reavaliação. |
+| [`agent`](src/agent/MODULE.md) | Vocabulário fechado de fragmentos, eventos de stream e decisões de confirmação. |
+| [`audit`](src/audit/MODULE.md) | Achados com regra nomeada, posição e ordem determinística. |
+| [`cache`](src/cache/MODULE.md) | Classe de cacheabilidade e header derivado, total sobre o enum. |
+| [`diagnostic`](src/diagnostic/MODULE.md) | Envelope de erro canônico, com ordem estável e reprodução. |
+| [`operation`](src/operation/MODULE.md) | Identidade `module.operation` usada por span, log, tool e evento. |
+| [`parity`](src/parity/MODULE.md) | Comparação de bytes; DOM e julgamento humano ficam marcados como evidência. |
+| [`semantic`](src/semantic/MODULE.md) | Nó semântico com projeções derivadas por `match` exaustivo. |
+| [`spec`](src/spec/MODULE.md) | Cabeçalho canônico e frescor por hash de tabela gerada. |
+| [`telemetry`](src/telemetry/MODULE.md) | Política de campos, redação fail-closed e instrumentação por função. |
+| [`telemetry_otel`](src/telemetry_otel/MODULE.md) | Adaptador OTLP opcional, inicializado explicitamente pelo composition root. |
+| [`trust`](src/trust/MODULE.md) | Registro de política: dono, versão da allowlist e gatilho de reavaliação. |
 
-## Por que `src/<nome>/` e não `crates/<nome>/src/`?
+## Por que os módulos ficam em `src/<nome>/`?
 
 O `commons-auy` não "exporta outros crates": ele publica, como namespaces, os contratos que antes
 eram crates separados. A mudança está registrada na
@@ -78,9 +78,9 @@ manifests e fazia o `cargo package` da raiz depender de uma publicação prévia
   distintos porque pertencem a namespaces diferentes; nada é achatado na raiz.
 - **Testes:** colocalizados em `src/<nome>/*.test.rs` e de integração em `tests/`. O pacote é
   verificado inteiro, sem ordem de publicação.
-- **Documentação:** `crates/<nome>/` sobrevive como dossiê de contrato — `MODULE.md`,
-  `README.md`, `USAGE.md`, `CHANGELOG.md`, `llms-full.txt` e licenças. Nenhum desses diretórios
-  é publicado como crate.
+- **Documentação:** o dossiê de contrato — `MODULE.md`, `README.md`, `USAGE.md`, `CHANGELOG.md`,
+  `llms-full.txt` e licenças — vive dentro de `src/<nome>/`, junto ao código e à prova. No modelo
+  MAIA, o módulo é a unidade de contexto, trabalho e verificação; nada disso se publica separadamente.
 - **Consequência para quem consome:** uma linha no `Cargo.toml` e nenhuma expectativa sobre a
   ordem de publicação ou sobre versões internas.
 

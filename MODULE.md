@@ -115,19 +115,19 @@ sai um único `.crate`, `commons-auy`, com um nome e uma versão para o consumid
 |Responsabilidade|Dono|Não faz|
 |---|---|---|
 |Contrato do crate publicado e gate único|este `MODULE.md`|Não define regra de domínio dos namespaces|
-|Documentação de cada namespace|`crates/<nome>/MODULE.md`|Não publica crate próprio e não duplica metadado da raiz|
-|Política de telemetria e redação|`crates/telemetry/MODULE.md`|Não instala subscriber em biblioteca|
+|Documentação de cada namespace|`src/<nome>/MODULE.md`|Não publica crate próprio e não duplica metadado da raiz|
+|Política de telemetria e redação|`src/telemetry/MODULE.md`|Não instala subscriber em biblioteca|
 
-Os diretórios sob `crates/` são documentação de contrato: `MODULE.md`, `README.md`, `USAGE.md`,
-`CHANGELOG.md`, `llms-full.txt` e licenças. O código vive em `src/<nome>/` e os testes de
-integração em `tests/`. O cliente depende somente de `commons-auy`; os itens de cada contrato são
-alcançados por `commons_auy::<namespace>::`.
+Cada `src/<nome>/` é o módulo no modelo MAIA: código, prova colocalizada e dossiê de contrato
+(`MODULE.md`, `README.md`, `USAGE.md`, `CHANGELOG.md`, `llms-full.txt` e licenças). Os testes de
+integração ficam em `tests/`. O cliente depende somente de `commons-auy`; os itens de cada contrato
+são alcançados por `commons_auy::<namespace>::`.
 
 ## Superfície pública
 
 Os namespaces são `agent`, `audit`, `cache`, `diagnostic`, `operation`, `parity`, `semantic`,
 `spec`, `telemetry`, `telemetry_otel` e `trust`; a lista completa está em `public.contracts` acima
-e em cada `crates/<nome>/MODULE.md`. As macros `auy_trace!`, `auy_trace_result!` e
+e em cada `src/<nome>/MODULE.md`. As macros `auy_trace!`, `auy_trace_result!` e
 `diag_compile_error!` são exportadas na raiz do crate (a última só com `diag-macro`);
 `telemetry_otel::init` só com `otlp`.
 Features: `default = []`, `diag-macro` e `otlp`. Nenhum outro nome de crate é apresentado ao
@@ -135,8 +135,8 @@ consumidor como dependência.
 
 ## Como mudar
 
-- Novo namespace: código em `src/<nome>/`, testes de integração em `tests/` e documentação em
-  `crates/<nome>/`; não se cria `Cargo.toml` nem entrada em `members`.
+- Novo namespace: código, prova e documentação em `src/<nome>/`, testes de integração em `tests/`;
+  não se cria `Cargo.toml` nem entrada em `members`.
 - Novo item público: entra na lista `public.contracts` do `MODULE.md` raiz e do namespace, com o
   mesmo nome; mudança de contrato de primeira publicação ainda não tem baseline.
 - Novo gate: preencher sinal, linha de base, erro acionável, população, ADR e teste de remoção;
@@ -158,7 +158,7 @@ no gate. A decisão da superfície única está em `docs/adr/0003-superficie-uni
 
 ## Não fazer
 
-- Não publicar diretório de `crates/` como crate: o único comando é
+- Não publicar `src/<nome>/` como crate: o único comando é
   `cargo publish -p commons-auy --locked`.
 - Não apresentar dependência de caminho ou nome de módulo interno ao consumidor.
 - Não criar segundo gate: `./tools/verify.sh` é o caminho único.

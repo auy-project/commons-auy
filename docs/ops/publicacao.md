@@ -7,9 +7,9 @@ reescrita; correção sai como `0.1.1`.
 ## Escopo
 
 Um único crate publicado, `commons-auy`. Os contratos são namespaces dele
-(`commons_auy::<nome>`) e os diretórios em `crates/` são apenas documentação. Nenhum crate interno
-é publicado, não há ordem folha → raiz e não há espera por índice entre publicações. O nome já foi
-consultado no índice via `cargo search`; a reserva definitiva acontece no upload.
+(`commons_auy::<nome>`) e cada `src/<nome>/` é um módulo com documentação colocalizada. Nenhum
+crate interno é publicado, não há ordem folha → raiz e não há espera por índice entre publicações.
+O nome já foi consultado no índice via `cargo search`; a reserva definitiva acontece no upload.
 
 ## Pré-requisitos
 
@@ -38,7 +38,7 @@ publicação para nenhum outro crate.
 
 ## Não fazer
 
-- Publicar diretório de `crates/` ou apresentar módulo interno como crate do consumidor.
+- Publicar `src/<nome>/` como crate ou apresentar módulo interno como crate do consumidor.
 - Publicar sem `cargo package --list`, `cargo package`, `--dry-run` e changelog fechado.
 - Reutilizar `0.1.0` para corrigir conteúdo; use `0.1.1`.
 - Usar yank como deleção; yank só esconde versão quebrada de novas resoluções.

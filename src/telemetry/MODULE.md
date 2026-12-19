@@ -14,7 +14,7 @@ data:
 commands:
   test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-  context: cat crates/telemetry/MODULE.md
+  context: cat src/telemetry/MODULE.md
 read_first: [MODULE.md, src/telemetry/mod.rs, src/telemetry/telemetry.rs, tests/telemetry_bottlenecks.rs]
 invariants:
   - id: telemetry.fail_closed

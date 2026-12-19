@@ -4,10 +4,11 @@ Particularidades deste repositório. O guia do workspace (`../AGENTS.md`) contin
 arquivo só acrescenta o que é local.
 
 - `commons-auy` é o único crate publicado. Os contratos são namespaces `commons_auy::<nome>`;
-  `src/<nome>/` contém o código e os testes de integração ficam em `tests/`.
-- `crates/<nome>/` guarda apenas documentação de contrato (`MODULE.md`, `README.md`, `USAGE.md`,
+  `src/<nome>/` reúne código, prova colocalizada e documentação do módulo; os testes de integração
+  ficam em `tests/`.
+- Cada `src/<nome>/` guarda o dossiê de contrato (`MODULE.md`, `README.md`, `USAGE.md`,
   `CHANGELOG.md`, `llms-full.txt` e licenças). Não há crate membro por diretório e nada ali é
-  publicado.
+  publicado separadamente.
 - O cliente declara somente `commons-auy = "0.1.0"`; nenhum outro nome de crate é dependência de
   consumo. Publicação: `cargo publish -p commons-auy --locked`, com o procedimento em
   `docs/ops/publicacao.md`.

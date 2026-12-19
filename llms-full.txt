@@ -6,10 +6,10 @@ as libs AUY. Não é um framework e não cria tipos que obriguem o consumidor a 
 
 ## Estrutura
 
-Uma superfície, onze namespaces: o código em `src/<nome>/`, os testes de integração em `tests/` e
-a documentação de contrato em `crates/<nome>/` (`MODULE.md`, `README.md`, `USAGE.md`,
-`CHANGELOG.md`, `llms-full.txt` e licenças). Nenhum desses diretórios é publicado. Gate único:
-`./tools/verify.sh`.
+Uma superfície, onze namespaces: cada `src/<nome>/` é o módulo, com código, prova colocalizada e
+dossiê de contrato (`MODULE.md`, `README.md`, `USAGE.md`, `CHANGELOG.md`, `llms-full.txt` e
+licenças). Os testes de integração ficam em `tests/`. Nenhum módulo é publicado separadamente.
+Gate único: `./tools/verify.sh`.
 
 |Namespace|Contrato|
 |---|---|
@@ -60,8 +60,8 @@ Gates: `obs.instrument` (testes de telemetria), `obs.instrument.coverage`
 ## Produto publicado
 
 `commons-auy` `0.1.0`: uma superfície, namespaces em vez de crates membros, um único
-`cargo publish -p commons-auy --locked`. Nenhum diretório de `crates/` é publicado e nenhum nome de
-módulo interno aparece como dependência do consumidor. A decisão está em
+`cargo publish -p commons-auy --locked`. Nenhum diretório de módulo é publicado como crate e nenhum
+nome de módulo interno aparece como dependência do consumidor. A decisão está em
 `docs/adr/0003-superficie-unica-publicacao.md`; o procedimento em `docs/ops/publicacao.md`.
 A migração dos consumidores (`html`, `template`, `css`, `router`) acontece nos repositórios deles.
 

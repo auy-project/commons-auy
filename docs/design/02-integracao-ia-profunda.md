@@ -1,7 +1,7 @@
 # log-auy — integração profunda com IA
 
 > **Estado:** proposta de desenho. Não é contrato, não ativa gate, não autoriza release.
-> **Norma:** [`../../crates/telemetry/MODULE.md`](../../crates/telemetry/MODULE.md) e `../../../AIOA-thesis/tese/`; em divergência, o
+> **Norma:** [`../../src/telemetry/MODULE.md`](../../src/telemetry/MODULE.md) e `../../../AIOA-thesis/tese/`; em divergência, o
 > `MODULE.md` prevalece.
 > **Documento de conjunto:** [`../../../FRAMEWORK/docs/design/07-integracao-ia-profunda.md`](../../../FRAMEWORK/docs/design/07-integracao-ia-profunda.md).
 
@@ -13,7 +13,7 @@ que decide o que uma execução de agente **pode deixar rastro** — e o default
 Invariantes do manifesto usadas aqui: `telemetry.fail_closed`, `telemetry.no_raw_pii`,
 `telemetry.pseudonym_stable`, `telemetry.no_global_subscriber_in_libs`,
 `telemetry.otlp_only_via_collector`, `telemetry.name.module.operation`, `telemetry.no_security_field`
-([`../../crates/telemetry/MODULE.md:19-37`](../../crates/telemetry/MODULE.md)).
+([`../../src/telemetry/MODULE.md:19-37`](../../src/telemetry/MODULE.md)).
 
 ## 2. O que nunca entra em span, evento ou erro
 

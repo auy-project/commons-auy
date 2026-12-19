@@ -11,17 +11,17 @@ namespace `commons_auy::<nome>`; o cliente depende apenas de `commons-auy = "0.1
 
 ## Namespaces (documentação de contrato)
 
-- [agent](crates/agent/llms-full.txt) — `commons_auy::agent`: fragmentos, eventos e ids opacos.
-- [audit](crates/audit/llms-full.txt) — `commons_auy::audit`: achados ordenados por posição e regra.
-- [cache](crates/cache/llms-full.txt) — `commons_auy::cache`: classe de cache e `Cache-Control`.
-- [diagnostic](crates/diagnostic/llms-full.txt) — `commons_auy::diagnostic`: envelope de erro e ordem fixa.
-- [operation](crates/operation/llms-full.txt) — `commons_auy::operation`: identidade `module.operation`.
-- [parity](crates/parity/llms-full.txt) — `commons_auy::parity`: bytes, DOM do consumidor e `Manual`.
-- [semantic](crates/semantic/llms-full.txt) — `commons_auy::semantic`: nó semântico e projeções exaustivas.
-- [spec](crates/spec/llms-full.txt) — `commons_auy::spec`: frescor de tabela gerada.
-- [telemetry](crates/telemetry/llms-full.txt) — `commons_auy::telemetry`: `auy_trace!` e `elapsed_ns`.
-- [telemetry-otel](crates/telemetry-otel/llms-full.txt) — `commons_auy::telemetry_otel`: export OTLP via Collector.
-- [trust](crates/trust/llms-full.txt) — `commons_auy::trust`: dono/versão/gatilho de allowlist.
+- [agent](src/agent/llms-full.txt) — `commons_auy::agent`: fragmentos, eventos e ids opacos.
+- [audit](src/audit/llms-full.txt) — `commons_auy::audit`: achados ordenados por posição e regra.
+- [cache](src/cache/llms-full.txt) — `commons_auy::cache`: classe de cache e `Cache-Control`.
+- [diagnostic](src/diagnostic/llms-full.txt) — `commons_auy::diagnostic`: envelope de erro e ordem fixa.
+- [operation](src/operation/llms-full.txt) — `commons_auy::operation`: identidade `module.operation`.
+- [parity](src/parity/llms-full.txt) — `commons_auy::parity`: bytes, DOM do consumidor e `Manual`.
+- [semantic](src/semantic/llms-full.txt) — `commons_auy::semantic`: nó semântico e projeções exaustivas.
+- [spec](src/spec/llms-full.txt) — `commons_auy::spec`: frescor de tabela gerada.
+- [telemetry](src/telemetry/llms-full.txt) — `commons_auy::telemetry`: `auy_trace!` e `elapsed_ns`.
+- [telemetry-otel](src/telemetry_otel/llms-full.txt) — `commons_auy::telemetry_otel`: export OTLP via Collector.
+- [trust](src/trust/llms-full.txt) — `commons_auy::trust`: dono/versão/gatilho de allowlist.
 
-Cada namespace também tem `USAGE.md` (guia humano) e `README.md` enxuto em seu diretório de
-documentação. As macros `auy_trace!`, `auy_trace_result!` e `diag_compile_error!` ficam na raiz do crate (a última só com `diag-macro`).
+Cada namespace também tem `USAGE.md` (guia humano) e `README.md` enxuto no próprio diretório de
+módulo, ao lado do código e da prova colocalizada. As macros `auy_trace!`, `auy_trace_result!` e `diag_compile_error!` ficam na raiz do crate (a última só com `diag-macro`).

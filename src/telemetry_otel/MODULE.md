@@ -16,7 +16,7 @@ data:
 commands:
   test: cargo test -p commons-auy
   verify: ./tools/verify.sh
-  context: cat crates/telemetry-otel/MODULE.md
+  context: cat src/telemetry_otel/MODULE.md
 read_first: [MODULE.md, src/telemetry_otel/mod.rs, src/telemetry_otel/config.rs, src/telemetry_otel/exporter.rs, tests/telemetry_otel_boundary.rs]
 invariants:
   - id: otlp.collector_only

@@ -13,17 +13,17 @@ commons-auy = "0.1.0"
 
 |Namespace|Pergunta que responde|Use quando|Não faz|
 |---|---|---|---|
-|[`agent`](../../crates/agent/USAGE.md)|Como o agente nomeia partes e decisões?|Fragmentos, eventos, estados, ids opacos|Renderização, permissão, aplicação do efeito|
-|[`audit`](../../crates/audit/USAGE.md)|Quais regras falharam e em que ordem?|Achados ordenados por posição e ordem declarada|Definir as regras ou analisar a fonte|
-|[`cache`](../../crates/cache/USAGE.md)|Qual `Cache-Control` esta classe produz?|`Public`/`Private`/`NoStore` e revalidação|ETag, Vary, autorização|
-|[`diagnostic`](../../crates/diagnostic/USAGE.md)|Como uma falha é transportada?|Envelope com código, mensagem, reprodução, dica e ordem fixa|I/O, redação de segredo, conformidade|
-|[`operation`](../../crates/operation/USAGE.md)|Como a operação se chama?|`module.operation` único para span, log, tool e evento|Registry, autorização, rota|
-|[`parity`](../../crates/parity/USAGE.md)|A saída migrou igual?|Bytes automáticos, DOM do consumidor, `Manual` explícito|Parser de DOM, promover manual a verde|
-|[`semantic`](../../crates/semantic/USAGE.md)|Qual é o significado?|Nó com `id/name/nature/value/lang`, projeções exaustivas|Renderização, acessibilidade de superfície|
-|[`spec`](../../crates/spec/USAGE.md)|A tabela gerada está em dia?|Cabeçalho `@generated` + SHA-256 do insumo|Parser TOML, schema do dono|
-|[`telemetry`](../../crates/telemetry/USAGE.md)|Quanto tempo custou esta operação?|`auy_trace!`, `elapsed_ns`, A/B e ranking de gargalos|Subscriber em biblioteca, captura de argumentos|
-|[`telemetry_otel`](../../crates/telemetry-otel/USAGE.md)|Como exportar spans via OTLP?|Feature `otlp`, Collector, sampler e `Guard` no root|Subscriber em biblioteca, backend direto|
-|[`trust`](../../crates/trust/USAGE.md)|Quem responde por esta allowlist?|Dono, versão e gatilho validados|Conteúdo da allowlist, autorização|
+|[`agent`](../../src/agent/USAGE.md)|Como o agente nomeia partes e decisões?|Fragmentos, eventos, estados, ids opacos|Renderização, permissão, aplicação do efeito|
+|[`audit`](../../src/audit/USAGE.md)|Quais regras falharam e em que ordem?|Achados ordenados por posição e ordem declarada|Definir as regras ou analisar a fonte|
+|[`cache`](../../src/cache/USAGE.md)|Qual `Cache-Control` esta classe produz?|`Public`/`Private`/`NoStore` e revalidação|ETag, Vary, autorização|
+|[`diagnostic`](../../src/diagnostic/USAGE.md)|Como uma falha é transportada?|Envelope com código, mensagem, reprodução, dica e ordem fixa|I/O, redação de segredo, conformidade|
+|[`operation`](../../src/operation/USAGE.md)|Como a operação se chama?|`module.operation` único para span, log, tool e evento|Registry, autorização, rota|
+|[`parity`](../../src/parity/USAGE.md)|A saída migrou igual?|Bytes automáticos, DOM do consumidor, `Manual` explícito|Parser de DOM, promover manual a verde|
+|[`semantic`](../../src/semantic/USAGE.md)|Qual é o significado?|Nó com `id/name/nature/value/lang`, projeções exaustivas|Renderização, acessibilidade de superfície|
+|[`spec`](../../src/spec/USAGE.md)|A tabela gerada está em dia?|Cabeçalho `@generated` + SHA-256 do insumo|Parser TOML, schema do dono|
+|[`telemetry`](../../src/telemetry/USAGE.md)|Quanto tempo custou esta operação?|`auy_trace!`, `elapsed_ns`, A/B e ranking de gargalos|Subscriber em biblioteca, captura de argumentos|
+|[`telemetry_otel`](../../src/telemetry_otel/USAGE.md)|Como exportar spans via OTLP?|Feature `otlp`, Collector, sampler e `Guard` no root|Subscriber em biblioteca, backend direto|
+|[`trust`](../../src/trust/USAGE.md)|Quem responde por esta allowlist?|Dono, versão e gatilho validados|Conteúdo da allowlist, autorização|
 
 ## Composição típica
 
@@ -67,7 +67,7 @@ cargo test -p commons-auy --test telemetry_real_timing -- --nocapture
 ## Produto publicado
 
 `commons-auy` `0.1.0` reúne os contratos antes separados em crates como namespaces de um único
-crate. Os diretórios em `crates/` são documentação de contrato, não produtos independentes.
+crate. Cada `src/<nome>/` é um módulo com contrato, prova e documentação colocalizados, não um produto independente.
 Features: `default = []`, `diag-macro` (`diag_compile_error!`) e `otlp` (exporter e
 `telemetry_otel::init`). A decisão está em
 [`docs/adr/0003`](../adr/0003-superficie-unica-publicacao.md); o desenho original em
