@@ -1,16 +1,38 @@
+<div align="center">
+
 # commons-auy
 
-Um único crate Rust publicado: contratos tipados e reutilizáveis entre as libs AUY. Cada contrato
-vive em um namespace (`commons_auy::agent`, `::audit`, `::cache`, `::diagnostic`, `::operation`,
-`::parity`, `::semantic`, `::spec`, `::telemetry`, `::telemetry_otel` e `::trust`).
+Contratos tipados e reutilizáveis entre as libs AUY — um crate publicado, onze namespaces.
+
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-2b3a42?style=for-the-badge)](./LICENSE-MIT)
+[![Rust](https://img.shields.io/badge/rust-1.92%2B-DEA584?style=for-the-badge&logo=rust&logoColor=000)](https://www.rust-lang.org/)
+[![Version](https://img.shields.io/badge/version-0.1.0-009739?style=for-the-badge)](https://crates.io/crates/commons-auy)
+[![Docs](https://img.shields.io/badge/docs.rs-commons--auy-6E56CF?style=for-the-badge)](https://docs.rs/commons-auy)
+
+</div>
+
+`commons-auy` é a superfície pública única dos contratos compartilhados por `html`, `template`,
+`css`, `router` e demais libs AUY. Cada tipo é validado na construção, a ordem canônica é
+garantida por construção e a fronteira de cada contrato é explícita: o que ele prova e o que não
+prova está em [`MODULE.md`](./MODULE.md), não em convenção de nome. Não há daemon, servidor nem
+custo oculto por padrão: `default = []`, com `diag-macro` e `otlp` sob demanda.
+
+## Instalação
 
 ```toml
 [dependencies]
 commons-auy = "0.1.0"
 ```
 
+Uma dependência, uma versão, um ponto de atualização. As features são `diag-macro` (para
+`diag_compile_error!`) e `otlp` (para `telemetry_otel::init`); nenhuma é habilitada por padrão.
+
+## Uso
+
 ```rust
-use commons_auy::diagnostic::{Code, Diagnostic, DiagnosticInput, Message, Reproduce, Retryability, Severity};
+use commons_auy::diagnostic::{
+    Code, Diagnostic, DiagnosticInput, Message, Reproduce, Retryability, Severity,
+};
 
 fn missing_asset() -> Result<Diagnostic, commons_auy::diagnostic::Error> {
     Ok(Diagnostic::from_input(DiagnosticInput {
@@ -24,11 +46,59 @@ fn missing_asset() -> Result<Diagnostic, commons_auy::diagnostic::Error> {
 }
 ```
 
-## Comece por aqui
+### Namespaces
 
-- [Resumo de uso](docs/usage/README.md) — qual namespace usar e como compor.
-- [Índice para agentes](llms.txt) · [Contexto completo](llms-full.txt).
-- [Contrato do crate](MODULE.md) e [decisões registradas](docs/adr/).
+| Namespace | Contrato |
+|---|---|
+| [`agent`](crates/agent/MODULE.md) | Vocabulário fechado de fragmentos, eventos de stream e decisões de confirmação. |
+| [`audit`](crates/audit/MODULE.md) | Achados com regra nomeada, posição e ordem determinística. |
+| [`cache`](crates/cache/MODULE.md) | Classe de cacheabilidade e header derivado, total sobre o enum. |
+| [`diagnostic`](crates/diagnostic/MODULE.md) | Envelope de erro canônico, com ordem estável e reprodução. |
+| [`operation`](crates/operation/MODULE.md) | Identidade `module.operation` usada por span, log, tool e evento. |
+| [`parity`](crates/parity/MODULE.md) | Comparação de bytes; DOM e julgamento humano ficam marcados como evidência. |
+| [`semantic`](crates/semantic/MODULE.md) | Nó semântico com projeções derivadas por `match` exaustivo. |
+| [`spec`](crates/spec/MODULE.md) | Cabeçalho canônico e frescor por hash de tabela gerada. |
+| [`telemetry`](crates/telemetry/MODULE.md) | Política de campos, redação fail-closed e instrumentação por função. |
+| [`telemetry_otel`](crates/telemetry-otel/MODULE.md) | Adaptador OTLP opcional, inicializado explicitamente pelo composition root. |
+| [`trust`](crates/trust/MODULE.md) | Registro de política: dono, versão da allowlist e gatilho de reavaliação. |
 
-Os diretórios em `crates/` guardam apenas documentação de contrato; nenhum deles é publicado.
-Verificação: `./tools/verify.sh`. Licença: Apache-2.0 OU MIT.
+## Por que `src/<nome>/` e não `crates/<nome>/src/`?
+
+O `commons-auy` não "exporta outros crates": ele publica, como namespaces, os contratos que antes
+eram crates separados. A mudança está registrada na
+[ADR 0003 — Superfície única de publicação](docs/adr/0003-superficie-unica-publicacao.md).
+
+Antes havia dez folhas publicáveis mais `spec-auy`, com upload folha → raiz e espera pelo índice
+entre cada publicação. Isso obrigava o consumidor a conhecer a topologia interna, coordenava onze
+manifests e fazia o `cargo package` da raiz depender de uma publicação prévia. Agora existe um
+`Cargo.toml`, uma versão e um único comando de publicação: `cargo publish -p commons-auy --locked`.
+
+- **Código:** `src/<nome>/`. Os namespaces preservam a fronteira de cada contrato sem criar uma
+  identidade de registro por contrato. `Error`, `Field`, `Severity` e `TextReason` continuam
+  distintos porque pertencem a namespaces diferentes; nada é achatado na raiz.
+- **Testes:** colocalizados em `src/<nome>/*.test.rs` e de integração em `tests/`. O pacote é
+  verificado inteiro, sem ordem de publicação.
+- **Documentação:** `crates/<nome>/` sobrevive como dossiê de contrato — `MODULE.md`,
+  `README.md`, `USAGE.md`, `CHANGELOG.md`, `llms-full.txt` e licenças. Nenhum desses diretórios
+  é publicado como crate.
+- **Consequência para quem consome:** uma linha no `Cargo.toml` e nenhuma expectativa sobre a
+  ordem de publicação ou sobre versões internas.
+
+## Documentação
+
+| Tema | Referência |
+|---|---|
+| Resumo de uso | [`docs/usage/README.md`](docs/usage/README.md) |
+| Contrato público | [`MODULE.md`](./MODULE.md) |
+| Decisão da superfície única | [`ADR 0003`](docs/adr/0003-superficie-unica-publicacao.md) |
+| Decisões registradas | [`docs/adr/`](docs/adr/) |
+| Índice para agentes | [`llms.txt`](./llms.txt) |
+| Contexto completo | [`llms-full.txt`](./llms-full.txt) |
+| Publicação | [`docs/ops/publicacao.md`](docs/ops/publicacao.md) |
+| Histórico de mudanças | [`CHANGELOG.md`](./CHANGELOG.md) |
+| Contribuição | [`AGENTS.md`](./AGENTS.md) |
+| Gate único de verificação | [`tools/verify.sh`](./tools/verify.sh) |
+
+## Licença
+
+Licenciado sob **MIT OR Apache-2.0** — uso livre, inclusive comercial, com atribuição.
