@@ -1,7 +1,7 @@
 # commons-auy
 
 Um único crate Rust publicado, com contratos reutilizáveis entre as libs AUY. Cada contrato é um
-namespace `commons_auy::<nome>`; o cliente depende apenas de `commons-auy = "0.1.0"`. Gate único:
+namespace `commons_auy::<nome>`; o cliente depende apenas de `commons-auy = "0.1.1"`. Gate único:
 `./tools/verify.sh`.
 
 - [Resumo executivo e contexto completo](llms-full.txt)

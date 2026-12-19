@@ -17,11 +17,21 @@ pub(super) const MAX_CODE_LEN: usize = 64;
 pub struct Code(&'static str);
 
 impl Code {
-    /// Valida um código estático.
+    /// Valida um código estático no formato `dominio.fato`.
+    ///
+    /// O texto deve viver por `'static`: o tipo guarda a fatia, não uma cópia.
     ///
     /// # Errors
     ///
     /// Devolve [`Error::InvalidCode`] quando o formato é inválido.
+    ///
+    /// ```
+    /// use commons_auy::diagnostic::Code;
+    ///
+    /// let code = Code::try_new("asset.missing")?;
+    /// assert_eq!(code.as_str(), "asset.missing");
+    /// # Ok::<(), commons_auy::diagnostic::Error>(())
+    /// ```
     pub fn try_new(value: &'static str) -> Result<Self, Error> {
         auy_trace_result!(public, "diagnostic", "diagnostic.code.try_new", {
             match validate(value) {

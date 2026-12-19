@@ -39,7 +39,27 @@ pub struct Diagnostic {
 }
 
 impl Diagnostic {
-    /// Monta o envelope. A validação já aconteceu nas partes.
+    /// Monta o envelope a partir de partes já validadas; não revalida nem executa o comando.
+    ///
+    /// A ordem dos campos na entrada é irrelevante: a representação resultante segue a ordem
+    /// canônica usada por [`DiagnosticList`](crate::diagnostic::DiagnosticList).
+    ///
+    /// ```
+    /// use commons_auy::diagnostic::{
+    ///     Code, Diagnostic, DiagnosticInput, Message, Reproduce, Retryability, Severity,
+    /// };
+    ///
+    /// let diagnostic = Diagnostic::from_input(DiagnosticInput {
+    ///     code: Code::try_new("asset.missing")?,
+    ///     message: Message::try_new("Chave ausente.")?,
+    ///     reproduce: Reproduce::try_new("cargo test -p commons-auy")?,
+    ///     hint: None,
+    ///     severity: Severity::Error,
+    ///     retryable: Retryability::No,
+    /// });
+    /// assert_eq!(diagnostic.code().as_str(), "asset.missing");
+    /// # Ok::<(), commons_auy::diagnostic::Error>(())
+    /// ```
     #[must_use]
     pub fn from_input(input: DiagnosticInput) -> Self {
         auy_trace!(public, "diagnostic", "diagnostic.envelope.from_input", {

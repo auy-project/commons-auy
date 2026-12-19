@@ -59,12 +59,24 @@ pub struct OperationId {
 }
 
 impl OperationId {
-    /// Valida um id `module.operation`.
+    /// Valida um id `module.operation` com ao menos dois segmentos.
+    ///
+    /// Módulo e operação viram uma única grafia canônica, reutilizável por span, log, tool e
+    /// evento; a operação pode ser qualificada (`router.asset.missing`).
     ///
     /// # Errors
     ///
     /// Devolve [`Error::InvalidOperationId`] para vazio, longo demais, segmento vazio,
     /// caractere fora do alfabeto ou menos de dois segmentos.
+    ///
+    /// ```
+    /// use commons_auy::operation::OperationId;
+    ///
+    /// let id = OperationId::try_new("router.asset.missing")?;
+    /// assert_eq!(id.module().as_str(), "router");
+    /// assert_eq!(id.operation(), "asset.missing");
+    /// # Ok::<(), commons_auy::operation::Error>(())
+    /// ```
     pub fn try_new(value: impl Into<Cow<'static, str>>) -> Result<Self, Error> {
         auy_trace_result!(public, "operation", "operation.id.try_new", {
             let value = value.into();

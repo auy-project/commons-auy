@@ -67,7 +67,19 @@ impl Report {
         }
     }
 
-    /// Acrescenta um achado.
+    /// Acrescenta um achado sem reordenar o armazenamento.
+    ///
+    /// A ordem canônica é produzida por [`Report::ordered`]; [`Report::as_slice`] devolve a ordem
+    /// de inserção. Use `ordered` antes de serializar ou comparar relatórios.
+    ///
+    /// ```
+    /// use commons_auy::audit::{Finding, Report, RuleId, Severity};
+    ///
+    /// let mut report = Report::new();
+    /// report.push(Finding::new(RuleId::try_new("asset_missing")?, 0, Severity::Error));
+    /// assert_eq!(report.len(), 1);
+    /// # Ok::<(), commons_auy::audit::Error>(())
+    /// ```
     pub fn push(&mut self, finding: Finding) {
         auy_trace!(public, "audit", "audit.report.push", {
             self.findings.push(finding);

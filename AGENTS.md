@@ -9,9 +9,9 @@ arquivo só acrescenta o que é local.
 - Cada `src/<nome>/` guarda o dossiê de contrato (`MODULE.md`, `README.md`, `USAGE.md`,
   `CHANGELOG.md`, `llms-full.txt` e licenças). Não há crate membro por diretório e nada ali é
   publicado separadamente.
-- O cliente declara somente `commons-auy = "0.1.0"`; nenhum outro nome de crate é dependência de
-  consumo. Publicação: `cargo publish -p commons-auy --locked`, com o procedimento em
-  `docs/ops/publicacao.md`.
+- O cliente declara somente `commons-auy = "0.1.1"`; nenhum outro nome de crate é dependência de
+  consumo. Publicação por tag `v0.1.1`; o CI executa `cargo publish -p commons-auy --locked`, com o
+  procedimento em `docs/ops/publicacao.md`.
 - O gate é `./tools/verify.sh`; `make check` delega a ele e `make test` roda os testes com e sem
   features. `--json` devolve o envelope e `--strict` trata `not_measured` como falha.
 - Derivados não são editados à mão: `clippy-report.json` e `coverage.lcov` saem de

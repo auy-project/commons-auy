@@ -49,11 +49,21 @@ pub struct PolicyRecord {
 }
 
 impl PolicyRecord {
-    /// Declara uma política completa.
+    /// Declara uma política completa: dono, versão da allowlist e gatilho de reavaliação.
+    ///
+    /// O registro é dado validado, não autoridade: quem autoriza é o destino da requisição.
     ///
     /// # Errors
     ///
     /// Devolve [`Error`] quando qualquer campo é vazio, multilinha ou acima do limite.
+    ///
+    /// ```
+    /// use commons_auy::trust::PolicyRecord;
+    ///
+    /// let policy = PolicyRecord::try_new("seguranca", "2026-12", "mudanca de schema")?;
+    /// assert_eq!(policy.owner().as_str(), "seguranca");
+    /// # Ok::<(), commons_auy::trust::Error>(())
+    /// ```
     pub fn try_new(
         owner: &'static str,
         allowlist_version: &'static str,

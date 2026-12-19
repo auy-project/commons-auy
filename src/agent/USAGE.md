@@ -16,7 +16,7 @@ Não use para renderizar, registrar tools, autorizar, autenticar pessoas ou apli
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 ## Caminho correto

@@ -1,7 +1,14 @@
 # Changelog — commons_auy::telemetry
 
-Todas as mudanças notáveis do namespace `commons_auy::telemetry`, publicado em `commons-auy` 0.1.0.
-Termos do usuário, na ordem da política em `project-guidelines/docs/11-publicacao-semver.md`.
+Todas as mudanças notáveis do namespace `commons_auy::telemetry`, publicado em `commons-auy` desde
+0.1.0; versão atual 0.1.1. Termos do usuário, na ordem da política em
+`project-guidelines/docs/11-publicacao-semver.md`.
+
+## [0.1.1] - 2026-12-19
+
+### Adicionado
+
+- Exemplos executáveis em `set_clock` e `now_ns`, com a semântica de relógio monotônico injetado.
 
 ## [0.1.0] - 2026-12-18
 

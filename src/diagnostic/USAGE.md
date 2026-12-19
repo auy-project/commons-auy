@@ -18,7 +18,7 @@ crate valida forma; a redação do conteúdo é do produtor.
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 Com `features = ["diag-macro"]`, `diag_compile_error!(code, message, reproduce, hint)` renderiza o

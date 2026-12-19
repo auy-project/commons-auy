@@ -25,7 +25,7 @@ Não use para logar argumentos: as macros não capturam `Debug`. Não instale su
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 ## Caminho correto

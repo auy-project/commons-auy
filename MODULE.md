@@ -99,11 +99,11 @@ invariants: []
 
 # Commons AUY
 
-> **Estado:** `commons-auy` `0.1.0` é o único produto publicado; é a primeira publicação, sem
-> baseline semver anterior. Camada: C3 (`adoption: critical`). O sinal do crate é
+> **Estado:** `commons-auy` `0.1.1` é o único produto publicado; `0.1.0` está no registro e é
+> imutável. Camada: C3 (`adoption: critical`). O sinal do crate é
 > `./tools/verify.sh` (`--json` devolve o envelope; `--strict` trata `not_measured` como falha).
 > O que não foi medido é listado, nunca contado como verde. CI: `.github/workflows/ci.yml`;
-> publicação local em `docs/ops/publicacao.md`, sem depender de CI.
+> a publicação acontece no job de tag `v*`, com o procedimento em `docs/ops/publicacao.md`.
 
 ## A frase de forma
 
@@ -152,13 +152,13 @@ identidade de manifesto e tamanho de arquivo. `--json` devolve o envelope e `--s
 `not_measured` como falha. Gates que dependem de ferramenta ausente, rede ou serviço externo
 continuam `not_measured`, sem verde implícito.
 
-`api.semver` começa em `0.1.0`: esta é a primeira publicação, portanto não há versão anterior com
-a qual comparar a API. Depois do release, o baseline passa a existir e a comparação semver entra
-no gate. A decisão da superfície única está em `docs/adr/0003-superficie-unica-publicacao.md`.
+`api.semver` tem baseline `0.1.0`: a primeira publicação não tinha com o que comparar, e a partir
+de `0.1.1` a comparação passa a existir quando a ferramenta estiver disponível. A decisão da
+superfície única está em `docs/adr/0003-superficie-unica-publicacao.md`.
 
 ## Não fazer
 
-- Não publicar `src/<nome>/` como crate: o único comando é
+- Não publicar `src/<nome>/` como crate: envie a tag `v0.1.1`; o CI executa
   `cargo publish -p commons-auy --locked`.
 - Não apresentar dependência de caminho ou nome de módulo interno ao consumidor.
 - Não criar segundo gate: `./tools/verify.sh` é o caminho único.

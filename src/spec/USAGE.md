@@ -17,7 +17,7 @@ O namespace `spec` faz parte do crate `commons-auy`; o consumidor não usa depen
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 ## Caminho correto

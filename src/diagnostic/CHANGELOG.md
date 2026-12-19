@@ -1,6 +1,12 @@
 # Changelog — commons_auy::diagnostic
 
-Política SemVer 2.0: `project-guidelines/docs/11-publicacao-semver.md`. Namespace publicado em `commons-auy` 0.1.0, o único crate publicado; conteúdo imutável após o release.
+Política SemVer 2.0: `project-guidelines/docs/11-publicacao-semver.md`. Namespace publicado em `commons-auy` desde 0.1.0; versão atual 0.1.1, o único crate publicado.
+
+## [0.1.1] - 2026-12-19
+
+### Adicionado
+
+- Exemplos executáveis em `Code::try_new`, `Diagnostic::from_input`, `DiagnosticList::push` e `iter`.
 
 ## [0.1.0] - 2026-12-18
 

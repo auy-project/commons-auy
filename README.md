@@ -6,7 +6,7 @@ Contratos tipados e reutilizáveis entre as libs AUY — um crate publicado, onz
 
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-2b3a42?style=for-the-badge)](./LICENSE-MIT)
 [![Rust](https://img.shields.io/badge/rust-1.92%2B-DEA584?style=for-the-badge&logo=rust&logoColor=000)](https://www.rust-lang.org/)
-[![Version](https://img.shields.io/badge/version-0.1.0-009739?style=for-the-badge)](https://crates.io/crates/commons-auy)
+[![Version](https://img.shields.io/badge/version-0.1.1-009739?style=for-the-badge)](https://crates.io/crates/commons-auy)
 [![Docs](https://img.shields.io/badge/docs.rs-commons--auy-6E56CF?style=for-the-badge)](https://docs.rs/commons-auy)
 
 </div>
@@ -21,7 +21,7 @@ custo oculto por padrão: `default = []`, com `diag-macro` e `otlp` sob demanda.
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 Uma dependência, uma versão, um ponto de atualização. As features são `diag-macro` (para

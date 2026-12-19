@@ -27,7 +27,7 @@ ignored = ["tracing"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 # MSRV é contrato do consumidor; o pin de desenvolvimento é rust-toolchain.toml.
 rust-version = "1.92"

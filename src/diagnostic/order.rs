@@ -19,7 +19,11 @@ impl DiagnosticList {
         Self(Vec::new())
     }
 
-    /// Insere mantendo a ordem canônica.
+    /// Insere na posição que mantém a ordem canônica.
+    ///
+    /// A chave é [`Diagnostic`]: severidade, código, mensagem, reprodução, dica e retentativa,
+    /// nessa ordem. Duplicados exatos ficam adjacentes. A inserção é `O(n)` por causa do
+    /// deslocamento do vetor; a leitura já sai ordenada, sem custo de classificação.
     pub fn push(&mut self, diagnostic: Diagnostic) {
         auy_trace!(public, "diagnostic", "diagnostic.list.push", {
             let index = match self.0.binary_search(&diagnostic) {
@@ -47,7 +51,10 @@ impl DiagnosticList {
         self.0.is_empty()
     }
 
-    /// Iterador na ordem canônica.
+    /// Itera na ordem canônica, emprestando os elementos.
+    ///
+    /// Como [`DiagnosticList::push`] já insere na posição correta, não há operação de leitura que
+    /// devolva uma ordem diferente. Para contar sem alocar, use [`DiagnosticList::len`].
     pub fn iter(&self) -> impl Iterator<Item = &Diagnostic> {
         self.0.iter()
     }

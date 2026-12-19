@@ -32,6 +32,17 @@ pub struct ParityReport {
 
 impl ParityReport {
     /// Compara bytes: o único modo automático.
+    ///
+    /// O resultado é `Equal` somente quando os slices são iguais; tamanhos diferentes produzem
+    /// `Different`. Tamanhos são registrados para diagnóstico, não para julgamento de DOM.
+    ///
+    /// ```
+    /// use commons_auy::parity::{ParityMode, ParityReport};
+    ///
+    /// let report = ParityReport::compare_bytes(b"<p>a</p>", b"<p>a</p>");
+    /// assert_eq!(report.mode(), ParityMode::Bytes);
+    /// assert!(report.is_equal());
+    /// ```
     #[must_use]
     pub fn compare_bytes(expected: &[u8], actual: &[u8]) -> Self {
         auy_trace!(public, "parity", "parity.report.compare_bytes", {

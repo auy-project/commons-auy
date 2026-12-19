@@ -23,7 +23,14 @@ impl CacheClass {
     /// Valor de `Cache-Control` derivado da classe.
     ///
     /// `Public` e `Private` usam `no-cache`, não `max-age`: guardar é permitido, usar sem
-    /// revalidar não é.
+    /// revalidar não é. `NoStore` não permite revalidação.
+    ///
+    /// ```
+    /// use commons_auy::cache::CacheClass;
+    ///
+    /// assert_eq!(CacheClass::Public.cache_control(), "public, no-cache");
+    /// assert_eq!(CacheClass::NoStore.cache_control(), "no-store");
+    /// ```
     #[must_use]
     pub fn cache_control(self) -> &'static str {
         auy_trace!(public, "cache", "cache.class.cache_control", {

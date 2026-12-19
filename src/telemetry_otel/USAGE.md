@@ -12,7 +12,7 @@ Liga a instrumentação `auy_trace!` ao OpenTelemetry sem colocar subscriber ou 
 
 ```toml
 [dependencies]
-commons-auy = { version = "0.1.0", features = ["otlp"] }
+commons-auy = { version = "0.1.1", features = ["otlp"] }
 ```
 
 A feature `otlp` é opt-in. Sem ela, `init` não existe e nenhuma dependência de export é linkada.

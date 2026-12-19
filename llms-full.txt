@@ -2,7 +2,7 @@
 
 Objetivo: único crate publicado da família AUY e caminho canônico para o que é reutilizável entre
 as libs AUY. Não é um framework e não cria tipos que obriguem o consumidor a depender de
-`html-auy`, `axum` ou `tokio`. O cliente declara apenas `commons-auy = "0.1.0"`.
+`html-auy`, `axum` ou `tokio`. O cliente declara apenas `commons-auy = "0.1.1"`.
 
 ## Estrutura
 
@@ -55,11 +55,11 @@ Acessores triviais e `const fn` ficam fora da regra de decisão; `cache_control`
 
 Gates: `obs.instrument` (testes de telemetria), `obs.instrument.coverage`
 (`tools/check_instrumentation.sh`), `obs.instrument.coverage.per_function` ainda `not_measured`.
-`api.semver` parte de `0.1.0`: a primeira publicação não tem baseline.
+`api.semver` tem baseline `0.1.0`: a primeira publicação não tinha com o que comparar.
 
 ## Produto publicado
 
-`commons-auy` `0.1.0`: uma superfície, namespaces em vez de crates membros, um único
+`commons-auy` `0.1.1`: uma superfície, namespaces em vez de crates membros, um único
 `cargo publish -p commons-auy --locked`. Nenhum diretório de módulo é publicado como crate e nenhum
 nome de módulo interno aparece como dependência do consumidor. A decisão está em
 `docs/adr/0003-superficie-unica-publicacao.md`; o procedimento em `docs/ops/publicacao.md`.

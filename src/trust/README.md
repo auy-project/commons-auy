@@ -4,10 +4,10 @@ Registro de política de allowlist com dono, versão e gatilho de reavaliação 
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
-Documentação: [docs.rs](https://docs.rs/commons-auy/0.1.0/commons_auy/trust/) · [repositório](https://github.com/auy-project/commons-auy).
+Documentação: [docs.rs](https://docs.rs/commons-auy/0.1.1/commons_auy/trust/) · [repositório](https://github.com/auy-project/commons-auy).
 
 Este diretório documenta o namespace `commons_auy::trust`; o único crate publicado é `commons-auy`. O contrato completo, o guia de uso e as decisões ficam no repositório.
 

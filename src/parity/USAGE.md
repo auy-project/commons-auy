@@ -16,7 +16,7 @@ Não use como parser de DOM, normalizador nem decidente de equivalência semânt
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 Para golden dev-only, use `tools/golden.sh`: a divergência é falha; `tools/golden.sh --bless`

@@ -6,14 +6,19 @@
 //! **O que não garante:** I/O, relógio de parede, ambiente, autorização ou efeito no mundo.
 //! O consumidor escolhe adaptadores e composition root.
 //!
+//! A documentação publicada no docs.rs traz exemplos por namespace e por operação; o `MODULE.md`
+//! de cada módulo registra dono, invariantes e comandos de prova. Nenhuma função executa I/O por
+//! importação.
+//!
 //! ```
 //! use commons_auy::cache::CacheClass;
 //!
 //! assert_eq!(CacheClass::Public.cache_control(), "public, no-cache");
 //! ```
-
+//!
 #![forbid(unsafe_code)]
 #![deny(missing_docs, unreachable_pub)]
+#![doc(html_root_url = "https://docs.rs/commons-auy/0.1.1")]
 
 extern crate alloc;
 

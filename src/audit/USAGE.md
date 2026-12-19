@@ -16,7 +16,7 @@ Não use para definir as regras, analisar a fonte ou julgar gravidade de domíni
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 ## Caminho correto

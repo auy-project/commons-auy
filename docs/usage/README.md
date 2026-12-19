@@ -6,7 +6,7 @@ por um "framework" interno e não procure crates separados.
 
 ```toml
 [dependencies]
-commons-auy = "0.1.0"
+commons-auy = "0.1.1"
 ```
 
 ## Escolha o namespace certo
@@ -66,7 +66,7 @@ cargo test -p commons-auy --test telemetry_real_timing -- --nocapture
 
 ## Produto publicado
 
-`commons-auy` `0.1.0` reúne os contratos antes separados em crates como namespaces de um único
+`commons-auy` `0.1.1` reúne os contratos antes separados em crates como namespaces de um único
 crate. Cada `src/<nome>/` é um módulo com contrato, prova e documentação colocalizados, não um produto independente.
 Features: `default = []`, `diag-macro` (`diag_compile_error!`) e `otlp` (exporter e
 `telemetry_otel::init`). A decisão está em

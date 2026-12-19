@@ -22,12 +22,36 @@ impl Clock for StdClock {
 
 static CLOCK: OnceLock<&'static dyn Clock> = OnceLock::new();
 
-/// Instala o relógio uma vez no composition root. Chamadas posteriores são ignoradas.
+/// Instala o relógio uma vez no composition root; chamadas posteriores são ignoradas.
+///
+/// O valor deve viver por `'static` porque a biblioteca guarda apenas a referência. Isto é uma
+/// costura de teste e de infraestrutura, não um subscriber global: nenhum span é gerado aqui.
+///
+/// ```
+/// use commons_auy::telemetry::{set_clock, Clock};
+///
+/// struct FixedClock;
+/// impl Clock for FixedClock {
+///     fn now_ns(&self) -> u64 { 42 }
+/// }
+/// static FIXED: FixedClock = FixedClock;
+/// set_clock(&FIXED);
+/// ```
 pub fn set_clock(clock: &'static dyn Clock) {
     let _installed: Result<(), &'static dyn Clock> = CLOCK.set(clock);
 }
 
-/// Nanossegundos do relógio instalado, ou do relógio padrão.
+/// Nanossegundos monotonicamente crescentes do relógio instalado, ou de [`StdClock`].
+///
+/// Não é hora de parede: a origem é fixa e o valor serve para medir elapsed, nunca para correlacionar
+/// com relógios externos.
+///
+/// ```
+/// use commons_auy::telemetry::now_ns;
+///
+/// let start = now_ns();
+/// assert!(now_ns() >= start);
+/// ```
 pub fn now_ns() -> u64 {
     CLOCK
         .get()
